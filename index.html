@@ -527,7 +527,8 @@ body.class-mode .ditem .dt b{font-size:16px}
 .lp-band .btn{width:100%}
 .lp-band .btn.ghost{border-color:var(--cream); color:var(--cream)}
 .lp-band .lp-cta{padding-bottom:22px; position:relative; z-index:1}
-.lp-char{display:block; width:min(270px,58vw); margin:0 auto -6px; position:relative; z-index:1; filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.lp-char{display:block; height:clamp(235px,24vw,325px); width:auto; max-width:100%; margin:0 auto -6px; position:relative; z-index:1; filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.lp-band-txt{align-self:center}
 .lp .foot{margin-top:24px}
 @media (min-width:560px){
   .lp-cta{flex-direction:row}
@@ -536,9 +537,14 @@ body.class-mode .ditem .dt b{font-size:16px}
 }
 @media (min-width:760px){
   .lp-feats{grid-template-columns:repeat(3,1fr)}
-  .lp-band{grid-template-columns:1.25fr .75fr; padding:30px 32px 0; align-items:end; gap:18px}
+  .lp-band{grid-template-columns:1.25fr .75fr; padding:30px 32px 0; align-items:center; gap:18px}
   .lp-band .lp-cta{padding-bottom:30px}
-  .lp-char{width:min(300px,100%)}
+  .lp-char{align-self:end}
+}
+@media (max-width:559px){
+  .lp-head{margin-bottom:14px}
+  .lp-head .chip{display:none}
+  .lp-sm-hide{display:none}
 }
 @media (min-width:900px){
   .lp{padding:22px 26px 44px}
