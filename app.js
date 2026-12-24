@@ -135,6 +135,137 @@ window.FORMATS = [
 ];
 
 /* ============================================================
+   ألعاب أبو غالية — المنهج: مرحلة ← صف ← ترم ← درس ← ألعاب
+   ============================================================ */
+(function () {
+  function L(id, title, goal, words, ideas) {
+    return { id: id, title: title, goal: goal, words: words, ideas: ideas || [] };
+  }
+  function T(id, name, lessons) { return { id: id, name: name, lessons: lessons }; }
+  function G(id, name, terms) { return { id: id, name: name, terms: terms }; }
+
+  var ideaA = 'اسأل الطلاب على الصور الأول: إيه ده بالألماني؟ وبعدها افتح اللعبة.';
+  var ideaB = 'فريقين في الحصة: الفريق اللي يجاوب صح ياخد نقطة، والأخطاء تتصلح على السبورة.';
+  var ideaC = 'خلّي طالب يلف العجلة أو يفتح الصندوق بنفسه — المشاركة أهم من السرعة.';
+
+  /* ---------- ابتدائي ---------- */
+  var p1 = G('p1', 'الصف الأول الابتدائي', [
+    T('t1', 'الترم الأول', [
+      L('l1', 'أول كلماتي — المدرسة', 'الطالب يعرف أدوات المدرسة بأدواتها der / die / das.',
+        ['Buch', 'Tisch', 'Stuhl', 'Tür', 'Fenster', 'Tasche'], [ideaA, ideaC]),
+      L('l2', 'حاجات حوالينا', 'كلمات البيت والأكل والشرب مع الصور.',
+        ['Haus', 'Ball', 'Wasser', 'Apfel', 'Blume', 'Baum'], [ideaA, ideaB]),
+      L('l3', 'الحيوانات', 'اسم الحيوان وأداته الصح.',
+        ['Hund', 'Katze', 'Ball', 'Haus', 'Apfel'], [ideaC, ideaB])
+    ]),
+    T('t2', 'الترم الثاني', [
+      L('l1', 'مراجعة الترم الأول', 'نراجع كل الكلمات اللي خدناها بلعبة سريعة.',
+        ['Buch', 'Tisch', 'Stuhl', 'Tür', 'Fenster', 'Tasche', 'Haus', 'Ball', 'Wasser', 'Apfel', 'Blume', 'Baum', 'Hund', 'Katze'], [ideaB])
+    ])
+  ]);
+
+  var p2 = G('p2', 'الصف الثاني الابتدائي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var p3 = G('p3', 'الصف الثالث الابتدائي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var p4 = G('p4', 'الصف الرابع الابتدائي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var p5 = G('p5', 'الصف الخامس الابتدائي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var p6 = G('p6', 'الصف السادس الابتدائي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+
+  /* ---------- إعدادي ---------- */
+  var e1 = G('e1', 'الصف الأول الإعدادي', [
+    T('t1', 'الترم الأول', [
+      L('l1', 'المدرسة والأدوات', 'أدوات المدرسة والأدوات الشخصية مع der / die / das.',
+        ['Schule', 'Tisch', 'Stuhl', 'Fenster', 'Tür', 'Tasche', 'Buch', 'Schlüssel'], [ideaA, ideaB]),
+      L('l2', 'البيت', 'أجزاء البيت والحاجات اللي فيه.',
+        ['Haus', 'Tür', 'Fenster', 'Tisch', 'Stuhl', 'Baum', 'Blume'], [ideaA, ideaC]),
+      L('l3', 'الأكل والشرب', 'كلمات الأكل والشرب وأدواتها.',
+        ['Apfel', 'Wasser', 'Blume', 'Baum'], [ideaB])
+    ]),
+    T('t2', 'الترم الثاني', [
+      L('l1', 'مراجعة عامة', 'مراجعة الكلمات كلها بلعبة مسابقة.',
+        ['Buch', 'Tisch', 'Stuhl', 'Tür', 'Fenster', 'Tasche', 'Haus', 'Ball', 'Wasser', 'Apfel', 'Blume', 'Baum', 'Hund', 'Katze', 'Schule', 'Schlüssel'], [ideaB])
+    ])
+  ]);
+  var e2 = G('e2', 'الصف الثاني الإعدادي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var e3 = G('e3', 'الصف الثالث الإعدادي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+
+  /* ---------- ثانوي ---------- */
+  var s1 = G('s1', 'الصف الأول الثانوي', [
+    T('t1', 'الترم الأول', [
+      L('l1', 'البيت والوصف', 'كلمات البيت مع وصف قصير.',
+        ['Haus', 'Fenster', 'Tür', 'Baum', 'Blume', 'Wasser', 'Tisch', 'Stuhl'], [ideaA, ideaB]),
+      L('l2', 'المدرسة والمجتمع', 'كلمات المدرسة والحياة اليومية.',
+        ['Schule', 'Buch', 'Tasche', 'Schlüssel', 'Tisch', 'Stuhl'], [ideaC, ideaB]),
+      L('l3', 'مراجعة سريعة', 'كل الكلمات في مسابقة واحدة.',
+        ['Buch', 'Tisch', 'Stuhl', 'Tür', 'Fenster', 'Tasche', 'Haus', 'Ball', 'Wasser', 'Apfel', 'Blume', 'Baum', 'Hund', 'Katze', 'Schule', 'Schlüssel'], [ideaB])
+    ]),
+    T('t2', 'الترم الثاني', [])
+  ]);
+  var s2 = G('s2', 'الصف الثاني الثانوي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+  var s3 = G('s3', 'الصف الثالث الثانوي', [T('t1', 'الترم الأول', []), T('t2', 'الترم الثاني', [])]);
+
+  window.STAGES = [
+    { id: 'pri', name: 'ابتدائي', sub: 'من الأول للسادس', grades: [p1, p2, p3, p4, p5, p6] },
+    { id: 'pre', name: 'إعدادي', sub: 'من الأول للتالت', grades: [e1, e2, e3] },
+    { id: 'sec', name: 'ثانوي', sub: 'من الأول للتالت', grades: [s1, s2, s3] }
+  ];
+
+  /* دروس المدرس (بتتضاف من اللوحة) */
+  window.LS_LESSONS = 'ag_lessons_v1';
+
+  window.allGrades = function () {
+    var out = [];
+    window.STAGES.forEach(function (st) {
+      st.grades.forEach(function (g) { out.push({ stage: st, grade: g }); });
+    });
+    return out;
+  };
+
+  window.stageOfGrade = function (gid) {
+    for (var i = 0; i < window.STAGES.length; i++) {
+      var st = window.STAGES[i];
+      for (var j = 0; j < st.grades.length; j++) if (st.grades[j].id === gid) return st;
+    }
+    return null;
+  };
+
+  window.findGrade = function (gid) {
+    var all = window.allGrades();
+    for (var i = 0; i < all.length; i++) if (all[i].grade.id === gid) return all[i].grade;
+    return null;
+  };
+
+  window.gradeTerms = function (gid, extra) {
+    var g = window.findGrade(gid);
+    if (!g) return [];
+    var add = (extra || {})[gid] || {};
+    return g.terms.map(function (t) {
+      return { id: t.id, name: t.name, lessons: t.lessons.concat(add[t.id] || []) };
+    });
+  };
+
+  window.findLesson = function (gid, lid, extra) {
+    var terms = window.gradeTerms(gid, extra);
+    for (var i = 0; i < terms.length; i++) {
+      for (var j = 0; j < terms[i].lessons.length; j++) {
+        if (terms[i].lessons[j].id === lid) return { term: terms[i], lesson: terms[i].lessons[j] };
+      }
+    }
+    return null;
+  };
+
+  window.vocabByNoun = function (noun) {
+    var v = (window.VOCAB || []);
+    for (var i = 0; i < v.length; i++) if (v[i].noun === noun) return v[i];
+    return null;
+  };
+
+  window.wordsOf = function (lesson) {
+    if (!lesson || !lesson.words) return [];
+    return lesson.words.map(window.vocabByNoun).filter(Boolean);
+  };
+})();
+
+/* ============================================================
    ألعاب أبو غالية — التطبيق الأساسي
    ============================================================ */
 
@@ -145,13 +276,16 @@ var App = (function () {
     games: 'ag_games_v1',
     custom: 'ag_custom_v1',
     teams: 'ag_teams_v1',
-    mode: 'ag_classmode_v1'
+    mode: 'ag_classmode_v1',
+    lessons: 'ag_lessons_v1'
   };
 
   var S = {
     games: [],
     custom: [],
     teams: { a: 0, b: 0 },
+    lessons: {},
+    term: '',
     classMode: false,
     draft: { set: 'words', format: 'wheel', count: 10, timer: 20, teams: true, name: '' },
     route: '',
@@ -169,11 +303,13 @@ var App = (function () {
     S.custom = load(LS.custom, []);
     S.teams = load(LS.teams, { a: 0, b: 0 });
     S.classMode = load(LS.mode, false) === true;
+    S.lessons = load(LS.lessons, {});
     document.body.classList.toggle('class-mode', S.classMode);
   }
   function persistGames() { save(LS.games, S.games); }
   function persistCustom() { save(LS.custom, S.custom); }
   function persistTeams() { save(LS.teams, S.teams); }
+  function persistLessons() { save(LS.lessons, S.lessons); }
 
   /* ---------------- helpers ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -385,7 +521,8 @@ var App = (function () {
 
   function nav(active) {
     var items = [
-      { id: 'home', label: 'الرئيسية', href: '#/', icon: '<path d="M6 22 24 7l18 15v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>' },
+      { id: 'stages', label: 'المراحل', href: '#/', icon: '<path d="M6 22 24 7l18 15v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>' },
+      { id: 'home', label: 'المدرس', href: '#/home', icon: '<circle cx="24" cy="17" r="8" stroke="currentColor" stroke-width="3"/><path d="M9 42c3-9 8-13 15-13s12 4 15 13" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>' },
       { id: 'new', label: 'لعبة جديدة', href: '#/new', icon: '<path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>' },
       { id: 'games', label: 'ألعابي', href: '#/games', icon: '<rect x="7" y="11" width="14" height="26" rx="3" stroke="currentColor" stroke-width="3"/><rect x="27" y="11" width="14" height="26" rx="3" stroke="currentColor" stroke-width="3"/>' },
       { id: 'bank', label: 'المحتوى', href: '#/bank', icon: '<path d="M9 12h30M9 24h30M9 36h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' }
@@ -693,13 +830,298 @@ var App = (function () {
     });
   }
 
+
+  /* ---------------- المنهج: مرحلة ← صف ← ترم ← درس ---------------- */
+  function artOf(noun) { return (window.ART && window.ART[noun]) || ''; }
+
+  function itemsFromWords(words, formatId, count) {
+    var fmt = fmtById(formatId);
+    var pool = (words && words.length ? words : window.VOCAB).slice();
+    var out = [];
+    if (fmt.family === 'reveal' || fmt.family === 'pair' || fmt.family === 'sort') {
+      return shuffle(pool).slice(0, Math.min(count, pool.length));
+    }
+    if (fmt.id === 'hoeren') {
+      var sit = shuffle(sitPool());
+      for (var j = 0; j < sit.length && out.length < count; j++) out.push(mcqFromSit(sit[j]));
+      return out;
+    }
+    if (fmt.id === 'spell') {
+      shuffle(pool).forEach(function (v) { if (out.length < count) out.push(spellFromVocab(v)); });
+      return out;
+    }
+    shuffle(pool).forEach(function (v) { if (out.length < count) out.push(mcqFromVocab(v, 'pic')); });
+    return out;
+  }
+
+  function gameFromLesson(gid, lid, fmtId, keep) {
+    var res = window.findLesson(gid, lid, S.lessons);
+    if (!res) return null;
+    var items = itemsFromWords(window.wordsOf(res.lesson), fmtId, 10);
+    if (!items.length) { toast('الدرس ده لسه مفيهوش كلمات'); return null; }
+    var g = {
+      id: uid(), name: res.lesson.title + ' · ' + fmtById(fmtId).name,
+      set: 'words', format: fmtId, count: items.length, timer: 20, teams: true,
+      items: items, createdAt: Date.now(), grade: gid, lesson: lid
+    };
+    if (keep !== false) { S.games.unshift(g); persistGames(); }
+    return g;
+  }
+
+  function startLessonGame(gid, lid, fmtId) {
+    var g = gameFromLesson(gid, lid, fmtId);
+    if (!g) return;
+    S.game = g;
+    location.hash = '#/play/live';
+  }
+
+  /* لعبة التجربة على صفحة الدخول */
+  var demo = { items: [], i: 0, ok: 0, done: false };
+  function demoReset() {
+    demo.items = pick(window.VOCAB, 3);
+    demo.i = 0; demo.ok = 0; demo.done = false;
+  }
+  function demoHtml() {
+    if (!demo.items.length) demoReset();
+    if (demo.done) {
+      return '<div class="demo-head"><span class="chip gold">لعبة التجربة</span><span class="chip">خلصت</span></div>' +
+        '<div class="demo-done"><b>' + demo.ok + ' من ' + demo.items.length + '</b><span>' +
+        (demo.ok === demo.items.length ? 'كامل العدد — برافو!' : 'محاولة حلوة — جرّب تاني أو اختار صفك وابدأ.') + '</span></div>' +
+        '<div class="row2"><button class="btn burg" id="demoAgain">العب تاني</button><button class="btn ghost" id="demoGo">اختار صفك</button></div>';
+    }
+    var v = demo.items[demo.i];
+    var others = pick(window.VOCAB.filter(function (x) { return x.noun !== v.noun; }), 2).map(function (x) { return x.noun; });
+    var opts = shuffle([v.noun].concat(others));
+    return '<div class="demo-head"><span class="chip gold">لعبة التجربة</span><span class="chip">' + (demo.i + 1) + ' / ' + demo.items.length + '</span></div>' +
+      '<div class="demo-pic">' + artOf(v.noun) + '</div>' +
+      '<div class="demo-q">إيه الكلمة الألماني لـ «' + esc(v.ar) + '»؟</div>' +
+      '<div class="demo-opts">' + opts.map(function (o) {
+        return '<button class="demo-opt" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+      }).join('') + '</div>';
+  }
+  function renderDemo() {
+    var c = $('#demoCard');
+    if (!c) return;
+    c.innerHTML = demoHtml();
+    bindDemo();
+  }
+  function bindDemo() {
+    Array.prototype.forEach.call(document.querySelectorAll('.demo-opt'), function (b) {
+      b.onclick = function () {
+        var v = demo.items[demo.i];
+        var right = b.getAttribute('data-opt') === v.noun;
+        b.classList.add(right ? 'ok' : 'no');
+        if (right) { demo.ok++; Sound.correct(); } else { Sound.wrong(); toast('الصح: ' + v.noun); }
+        setTimeout(function () {
+          demo.i++;
+          if (demo.i >= demo.items.length) demo.done = true;
+          renderDemo();
+        }, 620);
+      };
+    });
+    var again = $('#demoAgain');
+    if (again) again.onclick = function () { demoReset(); renderDemo(); };
+    var go = $('#demoGo');
+    if (go) go.onclick = function () {
+      var st = $('#stages');
+      if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
+  function stagesHtml() {
+    var h = '<div class="sect" id="stages"><div class="sect-head"><h2>اختار مرحلتك وصفك</h2><span class="chip">٣ مراحل</span></div>';
+    h += window.STAGES.map(function (st) {
+      return '<div class="stagecard"><div class="stage-top"><b>' + st.name + '</b><i>' + st.sub + '</i></div>' +
+        '<div class="gchips">' + st.grades.map(function (g) {
+          var lbl = g.name.replace('الصف ', '').replace(/\s*(الابتدائي|الإعدادي|الثانوي)\s*/, '');
+          return '<button class="gchip" data-grade="' + g.id + '">' + lbl + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    return h + '</div>';
+  }
+
+  function viewEntry() {
+    demoReset();
+    var h = '';
+    h += '<div class="hero hero-entry">' +
+      '<div class="kicker">ألعاب الألماني · هير محمود عليمي</div>' +
+      '<h2>العب ألماني — اختار صفك وابدأ</h2>' +
+      '<p>كل صف فيه دروسه وألعابه لوحده. وجرّب لعبة صغيرة دلوقتي من غير أي تسجيل.</p>' +
+      '</div>';
+    h += '<div class="card pad demo-card" id="demoCard">' + demoHtml() + '</div>';
+    h += stagesHtml();
+    h += '<div class="sect"><div class="card pad teacher-card">' +
+      '<b>أنت المدرس؟</b><div class="sub">لوحة التحكم فيها المحتوى وأشكال اللعب وإضافة الدروس.</div>' +
+      '<div style="height:10px"></div><button class="btn burg" data-go="#/home">افتح لوحة المدرس</button></div></div>';
+    mount(h, 'stages');
+    bindDemo();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-grade]'), function (b) {
+      b.onclick = function () { location.hash = '#/g/' + b.getAttribute('data-grade'); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+  }
+
+  function lessonIco() {
+    return '<svg viewBox="0 0 48 48" fill="none"><path d="M24 14c-5-4-11-5-17-5v26c6 0 12 1 17 5 5-4 11-5 17-5V9c-6 0-12 1-17 5Z" stroke="#F5F3E6" stroke-width="3" stroke-linejoin="round"/><path d="M24 14v26" stroke="#F5F3E6" stroke-width="3"/></svg>';
+  }
+
+  function viewGrade(gid) {
+    var g = window.findGrade(gid);
+    if (!g) { location.hash = '#/'; return; }
+    var st = window.stageOfGrade(gid);
+    var terms = window.gradeTerms(gid, S.lessons);
+    var active = S.term;
+    var term = null;
+    for (var i = 0; i < terms.length; i++) if (terms[i].id === active) term = terms[i];
+    if (!term) term = terms[0];
+    var h = '<div class="crumbs"><button class="back" data-go="#/">‹ كل المراحل</button><span>' + st.name + '</span></div>';
+    h += '<h1>' + g.name + '</h1><div class="sub">دروس الصف ده وألعابه بس · ' + st.name + '</div>';
+    h += '<div class="terms">' + terms.map(function (t) {
+      return '<button class="term' + (t.id === term.id ? ' on' : '') + '" data-term="' + t.id + '">' + t.name + '<i>' + t.lessons.length + ' درس</i></button>';
+    }).join('') + '</div>';
+    if (term.lessons.length) {
+      h += '<div class="list">' + term.lessons.map(function (l) {
+        var n = window.wordsOf(l).length;
+        var games = S.games.filter(function (x) { return x.lesson === l.id && x.grade === gid; }).length;
+        return '<div class="item lesson-row" data-lesson="' + l.id + '">' +
+          '<div class="ico">' + lessonIco() + '</div>' +
+          '<div class="t"><b>' + esc(l.title) + '</b><i>' + (l.goal ? esc(l.goal) : 'درس') + ' · ' + n + ' كلمة' + (games ? ' · ' + games + ' لعبة' : '') + '</i></div>' +
+          '<span class="go arrow">›</span></div>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="card pad"><div class="empty">' + lessonIco() +
+        '<div>لسه مفيش دروس في ' + term.name + ' للصف ده.<br>هيتضافوا واحد واحد — تقدر تضيف أول درس من هنا.</div></div></div>';
+    }
+    h += '<div style="height:14px"></div><button class="btn ghost" id="addLesson">+ ضيف درس في ' + term.name + '</button>';
+    mount(h, 'stages');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-term]'), function (b) {
+      b.onclick = function () { S.term = b.getAttribute('data-term'); viewGrade(gid); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lesson]'), function (b) {
+      b.onclick = function () { location.hash = '#/g/' + gid + '/l/' + b.getAttribute('data-lesson'); };
+    });
+    var al = $('#addLesson');
+    if (al) al.onclick = function () { addLessonSheet(gid, term.id); };
+  }
+
+  function viewLesson(gid, lid) {
+    var res = window.findLesson(gid, lid, S.lessons);
+    var g = window.findGrade(gid);
+    if (!res || !g) { location.hash = '#/g/' + gid; return; }
+    var l = res.lesson;
+    var words = window.wordsOf(l);
+    var mine = S.games.filter(function (x) { return x.lesson === lid && x.grade === gid; });
+    var h = '<div class="crumbs"><button class="back" data-go="#/g/' + gid + '">‹ ' + g.name + '</button><span>' + res.term.name + '</span></div>';
+    h += '<h1>' + esc(l.title) + '</h1><div class="sub">' + (l.goal ? esc(l.goal) : '') + '</div>';
+    if (l.ideas && l.ideas.length) {
+      h += '<div class="sect"><div class="sect-head"><h2>أفكار الدرس</h2></div><div class="card pad ideas">' +
+        l.ideas.map(function (t) { return '<div class="idea">' + esc(t) + '</div>'; }).join('') + '</div></div>';
+    }
+    if (words.length) {
+      h += '<div class="sect"><div class="sect-head"><h2>كلمات الدرس</h2><span class="chip">' + words.length + ' كلمة</span></div><div class="wgrid">' +
+        words.map(function (v) {
+          return '<div class="wcard"><div class="wart">' + artOf(v.noun) + '</div><b>' + v.de + '</b><i>' + esc(v.ar) + '</i></div>';
+        }).join('') + '</div></div>';
+    }
+    h += '<div class="sect"><div class="sect-head"><h2>العب الدرس ده</h2><span class="chip">' + window.FORMATS.length + ' شكل</span></div>' +
+      '<div class="fgrid">' + window.FORMATS.map(function (f) {
+        return '<div class="fcard" data-fmt="' + f.id + '"><div class="art">' + f.icon + '</div><b>' + f.name + '</b><i>' + f.desc + '</i></div>';
+      }).join('') + '</div></div>';
+    if (mine.length) {
+      h += '<div class="sect"><div class="sect-head"><h2>ألعاب محفوظة للدرس</h2></div><div class="list">' + mine.map(gameRow).join('') + '</div></div>';
+    }
+    h += '<div style="height:12px"></div><button class="btn ghost" id="shareLesson">لينك للطلاب</button>';
+    mount(h, 'stages');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fmt]'), function (b) {
+      b.onclick = function () { startLessonGame(gid, lid, b.getAttribute('data-fmt')); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (b) {
+      b.onclick = function (e) {
+        if (e.target.closest('[data-del]') || e.target.closest('[data-share]')) return;
+        location.hash = '#/play/' + b.getAttribute('data-play');
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        var id = b.getAttribute('data-share');
+        for (var i = 0; i < S.games.length; i++) if (S.games[i].id === id) shareSheet(S.games[i]);
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'), function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        var id = b.getAttribute('data-del');
+        S.games = S.games.filter(function (x) { return x.id !== id; });
+        persistGames(); toast('اللعبة اتشالت'); viewLesson(gid, lid);
+      };
+    });
+    var sl = $('#shareLesson');
+    if (sl) sl.onclick = function () {
+      var gm = gameFromLesson(gid, lid, 'quiz', false);
+      if (gm) shareSheet(gm);
+    };
+  }
+
+  function addLessonSheet(gid, termId) {
+    var chosen = {};
+    var sh = el('div', 'sheet show');
+    sh.innerHTML = '<div class="inner">' +
+      '<h2>درس جديد</h2><div class="sub">اسم الدرس، وبعدها اختار كلماته من بنك الكلمات.</div>' +
+      '<div class="field"><label>اسم الدرس</label><input id="ltitle" placeholder="مثال: أدوات المدرسة"></div>' +
+      '<div class="field"><label>هدف الدرس (اختياري)</label><input id="lgoal" placeholder="الطالب يعرف أدوات المدرسة"></div>' +
+      '<div class="field"><label>كلمات الدرس</label></div>' +
+      '<div class="pickgrid" id="lwords">' + window.VOCAB.map(function (v) {
+        return '<button class="pick" data-w="' + v.noun + '">' + v.noun + '</button>';
+      }).join('') + '</div>' +
+      '<div style="height:14px"></div><button class="btn burg" id="lsave">احفظ الدرس</button>' +
+      '<div style="height:8px"></div><button class="btn ghost" id="lclose">إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(sh);
+    $('#lclose', sh).onclick = function () { sh.remove(); };
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-w]'), function (b) {
+      b.onclick = function () {
+        var w = b.getAttribute('data-w');
+        if (chosen[w]) { delete chosen[w]; b.classList.remove('on'); }
+        else { chosen[w] = 1; b.classList.add('on'); }
+      };
+    });
+    $('#lsave', sh).onclick = function () {
+      var title = $('#ltitle', sh).value.trim();
+      if (!title) { toast('اكتب اسم الدرس'); return; }
+      var words = Object.keys(chosen);
+      if (!words.length) { toast('اختار كلمة واحدة على الأقل'); return; }
+      if (!S.lessons[gid]) S.lessons[gid] = {};
+      if (!S.lessons[gid][termId]) S.lessons[gid][termId] = [];
+      S.lessons[gid][termId].push({
+        id: 'cl' + Date.now().toString(36), title: title,
+        goal: $('#lgoal', sh).value.trim(), words: words, ideas: [], custom: true
+      });
+      persistLessons(); sh.remove(); toast('الدرس اتضاف'); viewGrade(gid);
+    };
+  }
+
   /* ---------------- router ---------------- */
   function route(force) {
     var h = location.hash.replace(/^#/, '') || '/';
     if (!force && h === S.route) return;
     S.route = h;
     window.scrollTo(0, 0);
-    if (h === '/' || h === '') return viewHome();
+    if (h === '/' || h === '') return viewEntry();
+    if (h.indexOf('/home') === 0) return viewHome();
+    if (h.indexOf('/g/') === 0) {
+      var parts = h.split('/').filter(Boolean);
+      if (parts.length >= 4 && parts[2] === 'l') return viewLesson(parts[1], parts[3]);
+      return viewGrade(parts[1]);
+    }
     if (h.indexOf('/new') === 0) return viewNew();
     if (h.indexOf('/games') === 0) return viewGames();
     if (h.indexOf('/bank') === 0) return viewBank();
