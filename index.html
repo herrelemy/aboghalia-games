@@ -281,11 +281,16 @@ h3{font-family:'Baloo 2','Baloo',sans-serif; font-weight:800; font-size:16px; ma
 .basket.hot{background:#FFF6DA}
 
 /* ---------------- arcade ---------------- */
-.arcade{position:relative; height:300px; border:var(--line) solid var(--ink); border-radius:22px; box-shadow:0 6px 0 var(--ink); background:linear-gradient(#F9F7EC,#EFEAD4); overflow:hidden}
+.arcade{position:relative; height:320px; border:var(--line) solid var(--ink); border-radius:22px; box-shadow:0 6px 0 var(--ink); background:linear-gradient(#E8F3FB 0%,#F7F4E8 100%); overflow:hidden}
+.arcade::after{content:""; position:absolute; inset:0; pointer-events:none; background:
+  radial-gradient(58px 26px at 18% 22%, rgba(255,255,255,.9), transparent 70%),
+  radial-gradient(72px 30px at 76% 12%, rgba(255,255,255,.75), transparent 70%),
+  radial-gradient(48px 22px at 62% 74%, rgba(255,255,255,.6), transparent 70%);}
+.plane svg{transform:rotate(-10deg)}
 .arcade .lane{position:absolute; inset:0}
 .target{
-  position:absolute; border:3px solid var(--ink); border-radius:14px; box-shadow:0 3px 0 var(--ink);
-  background:var(--card); padding:7px 10px; font-family:'Baloo'; font-size:15px; cursor:pointer; direction:ltr; white-space:nowrap;
+  position:absolute; border:3px solid var(--ink); border-radius:14px; box-shadow:0 4px 0 var(--ink);
+  background:var(--card); padding:9px 12px; font-family:'Baloo'; font-size:16px; cursor:pointer; direction:ltr; white-space:nowrap;
 }
 .target.ok{background:#DDF3E8; border-color:var(--grnd)}
 .target.no{background:#FBE4E4; border-color:var(--burg)}
@@ -293,8 +298,8 @@ h3{font-family:'Baloo 2','Baloo',sans-serif; font-weight:800; font-size:16px; ma
 .plane svg{width:100%;height:100%}
 .arcq{position:absolute; top:8px; left:8px; right:8px; text-align:center; font-family:'Baloo'; font-size:17px; color:var(--burg); direction:ltr; pointer-events:none}
 .balloonwrap{position:relative; height:300px; border:var(--line) solid var(--ink); border-radius:22px; box-shadow:0 6px 0 var(--ink); background:linear-gradient(#EAF4FB,#F9F7EC); overflow:hidden}
-.balloon{position:absolute; width:86px; text-align:center; cursor:pointer}
-.balloon .bub{border:3px solid var(--ink); border-radius:50% 50% 45% 45%; background:var(--gold); display:flex; align-items:center; justify-content:center; height:74px; font-family:'Baloo'; font-size:14px; padding:4px; direction:ltr; overflow:hidden}
+.balloon{position:absolute; width:96px; text-align:center; cursor:pointer}
+.balloon .bub{border:3px solid var(--ink); border-radius:50% 50% 45% 45%; background:var(--gold); display:flex; align-items:center; justify-content:center; height:84px; font-family:'Baloo'; font-size:15px; padding:6px; direction:ltr; overflow:hidden; box-shadow:inset -6px -8px 0 rgba(42,35,32,.06)}
 .balloon .str{width:3px; height:18px; background:var(--ink); margin:0 auto}
 .balloon.ok .bub{background:#BFEBD6}
 .balloon.no .bub{background:#F6C9C9}
