@@ -180,10 +180,13 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:32px; line-height:
 .qask{font-size:14px;font-weight:800;opacity:.75;text-align:center;margin-top:10px;line-height:1.5}
 .qword{font-family:'Baloo',sans-serif;font-weight:800;font-size:34px;text-align:center;color:var(--burg);margin-top:10px;line-height:1.2}
 
-.pic{height:180px;display:flex;align-items:center;justify-content:center;font-size:96px;line-height:1;
+.pic{height:180px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,#FFFDF7,#FBF6E4);border:3px solid var(--ink);border-radius:20px;
   box-shadow:inset 0 0 0 4px rgba(232,196,111,.35);margin-top:10px}
-.pic.sm{height:120px;font-size:62px}
+.pic.sm{height:120px}
+.pic svg{width:162px;height:162px;display:block}
+.pic.sm svg{width:112px;height:112px}
+.end-ico svg{width:96px;height:96px}
 
 .opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
 .opts.row3{flex-direction:row}
@@ -542,18 +545,22 @@ var $ = function (id) { return document.getElementById(id); };
 
 /* ---------------- البنك ---------------- */
 var VOCAB = [
-  { art: 'das', noun: 'Buch', ar: 'كتاب', emoji: '📖', why: 'Buch محايدة (das)، والجمع Bücher.' },
-  { art: 'der', noun: 'Tisch', ar: 'ترابيزة', emoji: '🪑', why: 'Tisch مذكر (der).' },
-  { art: 'die', noun: 'Tür', ar: 'باب', emoji: '🚪', why: 'Tür مؤنثة (die).' },
-  { art: 'der', noun: 'Schlüssel', ar: 'مفتاح', emoji: '🔑', why: 'Schlüssel مذكر (der).' },
-  { art: 'die', noun: 'Schule', ar: 'مدرسة', emoji: '🏫', why: 'Schule مؤنثة (die).' },
-  { art: 'das', noun: 'Kind', ar: 'طفل', emoji: '🧒', why: 'Kind محايدة (das)، والجمع Kinder.' },
-  { art: 'der', noun: 'Vater', ar: 'أب', emoji: '👨', why: 'Vater مذكر (der).' },
-  { art: 'die', noun: 'Mutter', ar: 'أم', emoji: '👩', why: 'Mutter مؤنثة (die).' },
-  { art: 'der', noun: 'Apfel', ar: 'تفاحة', emoji: '🍎', why: 'Apfel مذكر (der)، والجمع Äpfel.' },
-  { art: 'das', noun: 'Wasser', ar: 'مياه', emoji: '💧', why: 'Wasser محايدة (das).' },
-  { art: 'der', noun: 'Hund', ar: 'كلب', emoji: '🐕', why: 'Hund مذكر (der).' },
-  { art: 'die', noun: 'Katze', ar: 'قطة', emoji: '🐈', why: 'Katze مؤنثة (die).' }
+  { art: 'das', noun: 'Buch', ar: 'كتاب', why: 'Buch محايدة (das)، والجمع Bücher.' },
+  { art: 'der', noun: 'Tisch', ar: 'ترابيزة', why: 'Tisch مذكر (der)، والجمع Tische.' },
+  { art: 'die', noun: 'Tür', ar: 'باب', why: 'Tür مؤنثة (die)، والجمع Türen.' },
+  { art: 'der', noun: 'Schlüssel', ar: 'مفتاح', why: 'Schlüssel مذكر (der).' },
+  { art: 'die', noun: 'Schule', ar: 'مدرسة', why: 'Schule مؤنثة (die).' },
+  { art: 'der', noun: 'Stuhl', ar: 'كرسي', why: 'Stuhl مذكر (der)، والجمع Stühle.' },
+  { art: 'das', noun: 'Fenster', ar: 'شباك', why: 'Fenster محايدة (das).' },
+  { art: 'die', noun: 'Tasche', ar: 'شنطة', why: 'Tasche مؤنثة (die).' },
+  { art: 'der', noun: 'Ball', ar: 'كورة', why: 'Ball مذكر (der)، والجمع Bälle.' },
+  { art: 'das', noun: 'Haus', ar: 'بيت', why: 'Haus محايدة (das)، والجمع Häuser.' },
+  { art: 'die', noun: 'Blume', ar: 'وردة', why: 'Blume مؤنثة (die).' },
+  { art: 'der', noun: 'Baum', ar: 'شجرة', why: 'Baum مذكر (der)، والجمع Bäume.' },
+  { art: 'der', noun: 'Apfel', ar: 'تفاحة', why: 'Apfel مذكر (der)، والجمع Äpfel.' },
+  { art: 'das', noun: 'Wasser', ar: 'مياه', why: 'Wasser محايدة (das).' },
+  { art: 'der', noun: 'Hund', ar: 'كلب', why: 'Hund مذكر (der).' },
+  { art: 'die', noun: 'Katze', ar: 'قطة', why: 'Katze مؤنثة (die).' }
 ];
 VOCAB.forEach(function (v) { v.de = v.art + ' ' + v.noun; });
 
@@ -570,6 +577,30 @@ var FILL = [
   { before: 'Wie', after: 'du?', answer: 'heißt', prompt: 'اكتب الفعل الناقص', why: 'مع «انت» بنقول heißt.' },
   { before: 'Das ist', after: 'Buch.', answer: 'ein', prompt: 'اكتب أداة النكرة', why: 'Buch محايدة، فنقول ein Buch.' }
 ];
+
+var ART = {
+  Buch: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 64C88 54 72 50 54 50v94c18 0 34 4 46 14 12-10 28-14 46-14V50c-18 0-34 4-46 14Z" fill="#FFFDF7" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><path d="M100 64v94" stroke="#2A2320" stroke-width="7"/><path d="M66 80h22M66 100h22M66 120h22" stroke="#8F252C" stroke-width="6" stroke-linecap="round"/><path d="M112 80h22M112 100h22M112 120h22" stroke="#B08A2E" stroke-width="6" stroke-linecap="round"/></svg>',
+  Tisch: '<svg viewBox="0 0 200 200" fill="none"><rect x="28" y="80" width="144" height="22" rx="8" fill="#E8C46F" stroke="#2A2320" stroke-width="7"/><rect x="48" y="102" width="18" height="62" rx="6" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><rect x="134" y="102" width="18" height="62" rx="6" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><path d="M40 172h120" stroke="#2A2320" stroke-width="6" stroke-linecap="round" opacity=".22"/></svg>',
+  'Tür': '<svg viewBox="0 0 200 200" fill="none"><rect x="50" y="26" width="100" height="148" rx="10" fill="#8F252C" stroke="#2A2320" stroke-width="7"/><rect x="66" y="44" width="68" height="44" rx="6" fill="none" stroke="#F5F3E6" stroke-width="6"/><rect x="66" y="106" width="68" height="46" rx="6" fill="none" stroke="#F5F3E6" stroke-width="6"/><circle cx="133" cy="100" r="7" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/></svg>',
+  'Schlüssel': '<svg viewBox="0 0 200 200" fill="none"><circle cx="64" cy="68" r="26" fill="#E8C46F" stroke="#2A2320" stroke-width="7"/><circle cx="64" cy="68" r="9" fill="#FFFDF7" stroke="#2A2320" stroke-width="5"/><path d="M82 86 150 154" stroke="#2A2320" stroke-width="10" stroke-linecap="round"/><path d="M124 128l18-18M140 144l18-18" stroke="#2A2320" stroke-width="10" stroke-linecap="round"/></svg>',
+  Schule: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 22 174 62H26Z" fill="#8F252C" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><rect x="42" y="62" width="116" height="86" fill="#FFFDF7" stroke="#2A2320" stroke-width="7"/><rect x="86" y="106" width="28" height="42" fill="#8F252C" stroke="#2A2320" stroke-width="6"/><rect x="54" y="76" width="20" height="20" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/><rect x="126" y="76" width="20" height="20" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/><rect x="26" y="148" width="148" height="12" rx="6" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/></svg>',
+  Stuhl: '<svg viewBox="0 0 200 200" fill="none"><rect x="48" y="30" width="18" height="80" rx="8" fill="#8F252C" stroke="#2A2320" stroke-width="7"/><rect x="48" y="102" width="106" height="18" rx="8" fill="#8F252C" stroke="#2A2320" stroke-width="7"/><rect x="58" y="120" width="14" height="54" rx="6" fill="#8F252C" stroke="#2A2320" stroke-width="6"/><rect x="136" y="120" width="14" height="54" rx="6" fill="#8F252C" stroke="#2A2320" stroke-width="6"/></svg>',
+  Fenster: '<svg viewBox="0 0 200 200" fill="none"><rect x="44" y="32" width="112" height="126" rx="10" fill="#FFFDF7" stroke="#2A2320" stroke-width="8"/><rect x="58" y="46" width="84" height="98" rx="4" fill="#E8C46F" opacity=".55"/><path d="M100 46v98M58 95h84" stroke="#2A2320" stroke-width="7"/><rect x="34" y="156" width="132" height="16" rx="8" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/></svg>',
+  Tasche: '<svg viewBox="0 0 200 200" fill="none"><path d="M58 80h84l10 76a12 12 0 0 1-12 14H60a12 12 0 0 1-12-14Z" fill="#8F252C" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><path d="M76 80V62a24 24 0 0 1 48 0v18" fill="none" stroke="#2A2320" stroke-width="7"/><rect x="90" y="106" width="20" height="22" rx="5" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/></svg>',
+  Ball: '<svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="60" fill="#FFFDF7" stroke="#2A2320" stroke-width="8"/><path d="M100 50l24 18-9 28H85l-9-28Z" fill="#8F252C" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><path d="M42 82l18 14-6 22" stroke="#B08A2E" stroke-width="7" stroke-linecap="round"/><path d="M158 82l-18 14 6 22" stroke="#B08A2E" stroke-width="7" stroke-linecap="round"/><path d="M74 150h52" stroke="#B08A2E" stroke-width="7" stroke-linecap="round"/></svg>',
+  Haus: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 24 174 78H26Z" fill="#8F252C" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><rect x="52" y="78" width="96" height="84" fill="#FFFDF7" stroke="#2A2320" stroke-width="7"/><rect x="86" y="116" width="28" height="46" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/><rect x="60" y="92" width="20" height="18" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/><rect x="120" y="92" width="20" height="18" fill="#E8C46F" stroke="#2A2320" stroke-width="5"/></svg>',
+  Blume: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 104v62" stroke="#2FA37A" stroke-width="9" stroke-linecap="round"/><path d="M100 140c-16-2-26-12-26-24 14-2 24 6 26 16" fill="#2FA37A" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><g fill="#E8C46F" stroke="#2A2320" stroke-width="6"><ellipse cx="100" cy="40" rx="13" ry="17"/><ellipse cx="133" cy="58" rx="17" ry="13"/><ellipse cx="133" cy="92" rx="17" ry="13"/><ellipse cx="100" cy="110" rx="13" ry="17"/><ellipse cx="67" cy="92" rx="17" ry="13"/><ellipse cx="67" cy="58" rx="17" ry="13"/></g><circle cx="100" cy="75" r="16" fill="#8F252C" stroke="#2A2320" stroke-width="6"/></svg>',
+  Baum: '<svg viewBox="0 0 200 200" fill="none"><rect x="90" y="104" width="20" height="62" rx="7" fill="#8F252C" stroke="#2A2320" stroke-width="7"/><path d="M100 30c26 0 46 16 46 38 0 6-2 12-4 16 10 6 16 16 16 26 0 16-14 28-32 28H74c-18 0-32-12-32-28 0-10 6-20 16-26-2-4-4-10-4-16 0-22 20-38 46-38Z" fill="#2FA37A" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/></svg>',
+  Apfel: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 68c-10-10-28-12-40 0-16 16-12 46 4 66 10 12 24 16 36 10 12 6 26 2 36-10 16-20 20-50 4-66-12-12-30-10-40 0Z" fill="#8F252C" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><path d="M100 68c0-14 4-24 14-30" stroke="#2A2320" stroke-width="7" stroke-linecap="round"/><path d="M118 46c14-10 28-6 30 6-14 8-26 6-30-6Z" fill="#2FA37A" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/></svg>',
+  Wasser: '<svg viewBox="0 0 200 200" fill="none"><path d="M62 56h76l-11 106a10 10 0 0 1-10 9H83a10 10 0 0 1-10-9Z" fill="#FFFDF7" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><path d="M68 98h64l-6 64a10 10 0 0 1-10 9H84a10 10 0 0 1-10-9Z" fill="#E8C46F" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><path d="M100 12c8 12 14 19 14 27a14 14 0 0 1-28 0c0-8 6-15 14-27Z" fill="#E8C46F" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/></svg>',
+  Hund: '<svg viewBox="0 0 200 200" fill="none"><rect x="42" y="98" width="92" height="44" rx="22" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><circle cx="146" cy="88" r="25" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><rect x="158" y="84" width="30" height="22" rx="10" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><path d="M134 70c-6-16 0-26 10-26 8 0 13 9 10 20" fill="#8F252C" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><circle cx="150" cy="82" r="4" fill="#2A2320"/><circle cx="184" cy="94" r="5" fill="#2A2320"/><rect x="56" y="138" width="15" height="32" rx="7" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/><rect x="104" y="138" width="15" height="32" rx="7" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/><path d="M44 108c-15-2-23-11-21-21" stroke="#2A2320" stroke-width="7" stroke-linecap="round"/></svg>',
+  Katze: '<svg viewBox="0 0 200 200" fill="none"><path d="M100 172c-30 0-50-22-50-48 0-24 22-40 50-40s50 16 50 40c0 26-20 48-50 48Z" fill="#B08A2E" stroke="#2A2320" stroke-width="7" stroke-linejoin="round"/><circle cx="100" cy="74" r="34" fill="#B08A2E" stroke="#2A2320" stroke-width="7"/><path d="M74 50 68 22l26 12Z" fill="#B08A2E" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><path d="M126 50l6-28-26 12Z" fill="#B08A2E" stroke="#2A2320" stroke-width="6" stroke-linejoin="round"/><circle cx="88" cy="72" r="4" fill="#2A2320"/><circle cx="112" cy="72" r="4" fill="#2A2320"/><path d="M100 82l-6 7h12Z" fill="#8F252C"/><path d="M62 82h14M62 92h14M138 82h-14M138 92h-14" stroke="#2A2320" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="164" rx="13" ry="8" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/><ellipse cx="114" cy="164" rx="13" ry="8" fill="#B08A2E" stroke="#2A2320" stroke-width="6"/><path d="M148 150c16 6 24-4 22-16" stroke="#2A2320" stroke-width="7" stroke-linecap="round"/></svg>'
+};
+var ICO = {
+  win: '<svg viewBox="0 0 200 200" fill="none" class="end-svg"><path d="M62 26h76v40c0 24-16 42-38 42S62 90 62 66Z" fill="#E8C46F" stroke="#2A2320" stroke-width="8" stroke-linejoin="round"/><path d="M62 40H42c0 24 10 36 24 36M138 40h20c0 24-10 36-24 36" fill="none" stroke="#2A2320" stroke-width="8"/><path d="M100 108v22" stroke="#2A2320" stroke-width="8"/><path d="M74 156h52l-8-24H82Z" fill="#8F252C" stroke="#2A2320" stroke-width="8" stroke-linejoin="round"/></svg>',
+  dead: '<svg viewBox="0 0 200 200" fill="none" class="end-svg"><path d="M100 168S32 126 32 88a32 32 0 0 1 58-20l10 10 10-10a32 32 0 0 1 58 20c0 38-68 80-68 80Z" fill="#8F252C" stroke="#2A2320" stroke-width="8" stroke-linejoin="round"/><path d="M106 68 90 102h22l-14 34" fill="none" stroke="#F5F3E6" stroke-width="7" stroke-linejoin="round"/></svg>'
+};
+
 
 /* ---------------- التيمات ---------------- */
 var TEAMS = [
@@ -763,7 +794,7 @@ function renderPic(q, st) {
   st.innerHTML =
     '<div class="qcard">' +
     '<div class="q-kicker">صورة واختار الكلمة</div>' +
-    '<div class="pic">' + q.item.emoji + '</div>' +
+    '<div class="pic">' + ART[q.item.noun] + '</div>' +
     '<div class="qask">' + q.title + '</div>' +
     '<div class="opts" id="opts"></div>' +
     '</div>';
@@ -781,7 +812,7 @@ function renderArt(q, st) {
   st.innerHTML =
     '<div class="qcard">' +
     '<div class="q-kicker">der / die / das</div>' +
-    '<div class="pic sm">' + q.item.emoji + '</div>' +
+    '<div class="pic sm">' + ART[q.item.noun] + '</div>' +
     '<div class="qword" dir="ltr">' + esc(q.item.noun) + '</div>' +
     '<div class="qask">' + q.title + '</div>' +
     '<div class="opts row3" id="opts"></div>' +
@@ -990,7 +1021,7 @@ function finishPlay(dead) {
       pct >= 50 ? 'كده تمام، كمّل ولعب تاني.' : 'محتاج مراجعة صغيرة، بس مفيش مشكلة — العب تاني.';
   $('stage').innerHTML =
     '<div class="qcard end">' +
-    '<div class="end-ico">' + (dead ? '💔' : '🎉') + '</div>' +
+    '<div class="end-ico">' + (dead ? ICO.dead : ICO.win) + '</div>' +
     '<div class="big" dir="ltr">+' + Herr.ar(S.xp) + ' XP</div>' +
     '<p>' + msg + '</p>' +
     '<div class="score-row">' +
@@ -1028,7 +1059,7 @@ function renderWord() {
   st.innerHTML =
     '<div class="qcard">' +
     '<div class="q-kicker">كلمة ' + Herr.ar(W.i + 1) + ' من ' + Herr.ar(W.list.length) + '</div>' +
-    '<div class="pic">' + it.emoji + '</div>' +
+    '<div class="pic">' + ART[it.noun] + '</div>' +
     '<div class="wde" dir="ltr"><span class="art">' + it.art + '</span> ' + esc(it.noun) + '</div>' +
     '<div class="qask">الكلمة دي معناها إيه؟</div>' +
     '<div class="opts" id="wopts"></div>' +
@@ -1068,7 +1099,7 @@ function finishWords() {
   $('wFill').style.width = '100%';
   $('wstage').innerHTML =
     '<div class="qcard end">' +
-    '<div class="end-ico">📚</div>' +
+    '<div class="end-ico">' + ART.Buch + '</div>' +
     '<div class="big" dir="ltr">+' + Herr.ar(W.xp) + ' XP</div>' +
     '<p>خلصت ' + Herr.ar(W.list.length) + ' كلمات. مجموعك بقى ' + Herr.ar(total) + ' نقطة، واتحسبوا لتيمك كمان.</p>' +
     '<a class="btn burg" style="margin-top:14px" href="#/words">كلمات تانية</a>' +
