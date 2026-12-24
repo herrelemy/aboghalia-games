@@ -260,7 +260,9 @@ window.FORMATS = [
   };
 
   window.wordsOf = function (lesson) {
-    if (!lesson || !lesson.words) return [];
+    if (!lesson) return [];
+    if (lesson.wordObjs && lesson.wordObjs.length) return lesson.wordObjs;
+    if (!lesson.words) return [];
     return lesson.words.map(window.vocabByNoun).filter(Boolean);
   };
 })();
@@ -403,7 +405,11 @@ var App = (function () {
       return { say: q.say || q.q, q: q.q2 || 'اسمع واختار', opts: q.opts, a: q.a, why: q.why || '' };
     }));
   }
-  function sentPool() { return window.SENT; }
+  function sentPool() {
+    return window.SENT.concat(customOf('sent').map(function (q) {
+      return { de: q.de || '', ar: q.ar || '', answer: q.answer, why: q.why || '' };
+    }));
+  }
 
   /* ---------------- item builders ---------------- */
   function mcqFromVocab(v, mode) {
@@ -583,6 +589,9 @@ var App = (function () {
         '<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" stroke="#2A2320" stroke-width="3"/><path d="M16 20h16M16 27h10" stroke="#8F252C" stroke-width="3" stroke-linecap="round"/></svg>' +
         '<div>لسه مفيش ألعاب محفوظة.<br>اعمل أول لعبة وابدأ الحصة.</div></div></div></div>';
     }
+    h += '<div class="sect"><div class="sect-head"><h2>استيراد محتوى</h2></div><div class="card pad">' +
+      '<b>استورد درس أو بنك أسئلة</b><div class="sub">ملف JSON بصيغة aboghalia-lesson/1 — بيتضاف للصف والترم المكتوبين في الملف.</div>' +
+      '<div style="height:10px"></div><button class="btn burg" id="importBtn">استورد ملف JSON</button></div></div>';
     mount(h, 'home');
     bindHome();
   }
@@ -599,6 +608,8 @@ var App = (function () {
   }
 
   function bindHome() {
+    var ib = $('#importBtn');
+    if (ib) ib.onclick = function () { importSheet(); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
       b.onclick = function () { location.hash = b.getAttribute('data-go'); };
     });
@@ -834,6 +845,139 @@ var App = (function () {
   /* ---------------- المنهج: مرحلة ← صف ← ترم ← درس ---------------- */
   function artOf(noun) { return (window.ART && window.ART[noun]) || ''; }
 
+  function artHtml(v) {
+    if (!v) return '';
+    var svg = artOf(v.noun);
+    var files = window.WORD_FILES || [];
+    var useImg = v.image && (files.indexOf(v.image) >= 0 || !svg);
+    if (useImg) return '<img class="wimg" src="assets/words/' + encodeURIComponent(v.image) + '" alt="" onerror="this.style.display=\'none\'">';
+    if (svg) return svg;
+    return '<div class="wph">' + esc((v.noun || '?').slice(0, 2)) + '</div>';
+  }
+
+  function loadWordFiles() {
+    window.WORD_FILES = [];
+    try {
+      fetch('assets/words/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) window.WORD_FILES = (j.files || j || []).map(String); })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------------- استيراد المحتوى (JSON) ---------------- */
+  function normalizeWord(w) {
+    var raw = String((w && (w.de || w.noun)) || '').trim();
+    if (!raw) return null;
+    var art = String((w.art || '') || '').trim().toLowerCase();
+    var parts = raw.split(/\s+/);
+    var noun = raw;
+    if (parts.length > 1 && /^(der|die|das)$/i.test(parts[0])) {
+      if (!art) art = parts[0].toLowerCase();
+      noun = parts.slice(1).join(' ');
+    }
+    var known = window.vocabByNoun(noun);
+    return {
+      art: art || (known && known.art) || '',
+      noun: noun,
+      de: ((art || (known && known.art)) ? (art || known.art) + ' ' : '') + noun,
+      ar: w.ar || (known && known.ar) || '',
+      why: w.why || (known && known.why) || '',
+      plural: w.plural || '',
+      image: w.image || '',
+      custom: !known
+    };
+  }
+
+  function importContent(obj) {
+    if (!obj || typeof obj !== 'object') return { ok: false, msg: 'الملف مش JSON صالح' };
+    var isBank = String(obj.schema || '').indexOf('bank') >= 0 || !obj.title;
+    var grade = String(obj.grade || '').trim();
+    var term = String(obj.term || 't1').trim();
+    if (!window.findGrade(grade)) return { ok: false, msg: 'الصف في الملف مش معروف: ' + (grade || '(فاضي)') };
+    var words = (obj.words || []).map(normalizeWord).filter(Boolean);
+    var added = 0;
+
+    words.forEach(function (w) {
+      if (w.custom) {
+        var dup = S.custom.some(function (q) { return q.set === 'words' && q.de === w.de; });
+        if (!dup) { S.custom.push({ set: 'words', de: w.de, ar: w.ar, why: w.why }); added++; }
+      }
+    });
+    (obj.grammar || []).forEach(function (g) {
+      if (!g || !g.q || !g.opts || !g.opts.length) return;
+      S.custom.push({ set: 'gram', q: g.q, opts: g.opts, a: (typeof g.a === 'number' ? g.a : 0), why: g.why || '' });
+      added++;
+    });
+    (obj.situations || []).forEach(function (x) {
+      if (!x || !x.say || !x.opts || !x.opts.length) return;
+      S.custom.push({ set: 'sit', say: x.say, q2: x.q || 'اسمع واختار', opts: x.opts, a: (typeof x.a === 'number' ? x.a : 0), why: x.why || '' });
+      added++;
+    });
+    (obj.sentences || []).forEach(function (x) {
+      if (!x || !x.answer) return;
+      S.custom.push({ set: 'sent', de: x.de || '', ar: x.ar || '', answer: x.answer, why: x.why || '' });
+      added++;
+    });
+    persistCustom();
+
+    if (isBank) return { ok: true, msg: 'اتضاف للبنك: ' + added + ' سؤال' };
+
+    if (!words.length) return { ok: false, msg: 'الدرس مفيهوش كلمات' };
+    var title = String(obj.title).trim();
+    var lid = String(obj.id || (grade + '-' + term + '-' + title.replace(/\s+/g, '-'))).trim();
+    if (!S.lessons[grade]) S.lessons[grade] = {};
+    if (!S.lessons[grade][term]) S.lessons[grade][term] = [];
+    var arr = S.lessons[grade][term];
+    var lesson = {
+      id: lid, title: title, goal: obj.goal || '',
+      words: words.map(function (w) { return w.noun; }),
+      wordObjs: words,
+      ideas: (obj.ideas || []).filter(Boolean),
+      custom: true, imported: true
+    };
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === lid || arr[i].title === title) idx = i;
+    if (idx >= 0) arr[idx] = lesson; else arr.push(lesson);
+    persistLessons();
+    return { ok: true, msg: 'الدرس «' + title + '» اتضاف: ' + words.length + ' كلمة و' + added + ' سؤال' };
+  }
+
+  function importSheet() {
+    var sh = el('div', 'sheet show');
+    sh.innerHTML = '<div class="inner">' +
+      '<h2>استورد محتوى</h2><div class="sub">ملف JSON بصيغة aboghalia-lesson/1 أو aboghalia-bank/1.</div>' +
+      '<div class="field"><label>ملف JSON</label><input type="file" id="impFile" accept=".json,application/json"></div>' +
+      '<div class="field"><label>أو الصق المحتوى هنا</label><textarea id="impText" rows="7" placeholder="{ \"schema\": \"aboghalia-lesson/1\", ... }"></textarea></div>' +
+      '<div style="height:12px"></div><button class="btn burg" id="impGo">استورد</button>' +
+      '<div style="height:8px"></div><button class="btn ghost" id="impClose">إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(sh);
+    $('#impClose', sh).onclick = function () { sh.remove(); };
+    var fileInput = $('#impFile', sh), ta = $('#impText', sh);
+    fileInput.onchange = function () {
+      var f = fileInput.files && fileInput.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { ta.value = String(rd.result || ''); };
+      rd.readAsText(f);
+    };
+    $('#impGo', sh).onclick = function () {
+      var txt = ta.value.trim();
+      if (!txt) { toast('اختار ملف أو الصق المحتوى'); return; }
+      var obj;
+      try { obj = JSON.parse(txt); } catch (e) { toast('الملف مش JSON صالح'); return; }
+      var list = Array.isArray(obj) ? obj : [obj];
+      var msgs = [], okAll = true;
+      list.forEach(function (o) {
+        var r = importContent(o);
+        msgs.push(r.msg);
+        if (!r.ok) okAll = false;
+      });
+      toast(msgs.join(' · '));
+      if (okAll) { sh.remove(); route(true); }
+    };
+  }
+
   function itemsFromWords(words, formatId, count) {
     var fmt = fmtById(formatId);
     var pool = (words && words.length ? words : window.VOCAB).slice();
@@ -893,7 +1037,7 @@ var App = (function () {
     var others = pick(window.VOCAB.filter(function (x) { return x.noun !== v.noun; }), 2).map(function (x) { return x.noun; });
     var opts = shuffle([v.noun].concat(others));
     return '<div class="demo-head"><span class="chip gold">لعبة التجربة</span><span class="chip">' + (demo.i + 1) + ' / ' + demo.items.length + '</span></div>' +
-      '<div class="demo-pic">' + artOf(v.noun) + '</div>' +
+      '<div class="demo-pic">' + artHtml(v) + '</div>' +
       '<div class="demo-q">إيه الكلمة الألماني لـ «' + esc(v.ar) + '»؟</div>' +
       '<div class="demo-opts">' + opts.map(function (o) {
         return '<button class="demo-opt" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
@@ -1025,7 +1169,7 @@ var App = (function () {
     if (words.length) {
       h += '<div class="sect"><div class="sect-head"><h2>كلمات الدرس</h2><span class="chip">' + words.length + ' كلمة</span></div><div class="wgrid">' +
         words.map(function (v) {
-          return '<div class="wcard"><div class="wart">' + artOf(v.noun) + '</div><b>' + v.de + '</b><i>' + esc(v.ar) + '</i></div>';
+          return '<div class="wcard"><div class="wart">' + artHtml(v) + '</div><b>' + v.de + '</b><i>' + esc(v.ar) + '</i></div>';
         }).join('') + '</div></div>';
     }
     h += '<div class="sect"><div class="sect-head"><h2>العب الدرس ده</h2><span class="chip">' + window.FORMATS.length + ' شكل</span></div>' +
@@ -1199,6 +1343,7 @@ var App = (function () {
 
   function init() {
     boot();
+    loadWordFiles();
     window.addEventListener('hashchange', function () { route(false); });
     document.addEventListener('click', function () { Sound.unlock(); }, { once: true });
     route(true);
