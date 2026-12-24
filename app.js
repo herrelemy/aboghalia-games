@@ -1392,8 +1392,8 @@ var Games = (function () {
       shuffled.forEach(function (o, k) {
         var b = el('div', 'balloon');
         b.setAttribute('data-o', o.i);
-        b.style.left = (8 + k * (84 / shuffled.length)) + '%';
-        b.style.top = (30 + (k % 2) * 22) + '%';
+        b.style.left = (10 + k * (76 / shuffled.length)) + '%';
+        b.style.top = (20 + k * (58 / shuffled.length)) + '%';
         b.innerHTML = '<div class="bub">' + esc(o.t) + '</div><div class="str"></div>';
         arena.appendChild(b);
       });
@@ -1420,8 +1420,8 @@ var Games = (function () {
       shuffled.forEach(function (o, k) {
         var t = el('div', 'target', esc(o.t));
         t.setAttribute('data-o', o.i);
-        t.style.left = (6 + k * (80 / shuffled.length)) + '%';
-        t.style.top = (14 + (k % 2) * 30) + '%';
+        t.style.left = (6 + k * (74 / shuffled.length)) + '%';
+        t.style.top = (16 + (k % 2) * 38) + '%';
         arena.appendChild(t);
       });
       animateTargets(arena);
@@ -1445,7 +1445,7 @@ var Games = (function () {
         }
         var bx = parseFloat(t.dataset.base), by = parseFloat(t.dataset.basetop);
         var x = Math.min(66, Math.max(4, bx + Math.sin(el / 900 + k * 1.4) * 6));
-        var y = Math.min(58, Math.max(16, by + Math.cos(el / 1100 + k) * 4));
+        var y = Math.min(60, Math.max(12, by + Math.cos(el / 1100 + k) * 4));
         t.style.left = x + '%';
         t.style.top = y + '%';
       });
