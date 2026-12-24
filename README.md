@@ -1,5 +1,1 @@
-# ألعاب أبو غالية — منصة الألعاب
-
-لعبة/ألعاب للألماني مع هير محمود عليمي (لوحة مدرس + ١٢ شكل لعب + وضع حصة).
-
-الموقع: https://herrelemy.github.io/aboghalia-games/
+aboghalia games preview
