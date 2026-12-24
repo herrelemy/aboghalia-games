@@ -279,7 +279,8 @@ var App = (function () {
     custom: 'ag_custom_v1',
     teams: 'ag_teams_v1',
     mode: 'ag_classmode_v1',
-    lessons: 'ag_lessons_v1'
+    lessons: 'ag_lessons_v1',
+    content: 'ag_lesson_content_v1'
   };
 
   var S = {
@@ -287,6 +288,7 @@ var App = (function () {
     custom: [],
     teams: { a: 0, b: 0 },
     lessons: {},
+    content: {},
     term: '',
     classMode: false,
     draft: { set: 'words', format: 'wheel', count: 10, timer: 20, teams: true, name: '' },
@@ -306,12 +308,14 @@ var App = (function () {
     S.teams = load(LS.teams, { a: 0, b: 0 });
     S.classMode = load(LS.mode, false) === true;
     S.lessons = load(LS.lessons, {});
+    S.content = load(LS.content, {});
     document.body.classList.toggle('class-mode', S.classMode);
   }
   function persistGames() { save(LS.games, S.games); }
   function persistCustom() { save(LS.custom, S.custom); }
   function persistTeams() { save(LS.teams, S.teams); }
   function persistLessons() { save(LS.lessons, S.lessons); }
+  function persistContent() { save(LS.content, S.content); }
 
   /* ---------------- helpers ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -1153,15 +1157,122 @@ var App = (function () {
     if (al) al.onclick = function () { addLessonSheet(gid, term.id); };
   }
 
+  /* ---------------- محتوى الدرس: ٤ أبواب ---------------- */
+  var DOORS = [
+    { id: 'words', name: 'كلمات · Wortschatz', icon: '📘' },
+    { id: 'grammar', name: 'قواعد · Grammatik', icon: '📐' },
+    { id: 'sit', name: 'مواقف و Hören', icon: '🎧' },
+    { id: 'bank', name: 'بنك أسئلة الدرس', icon: '🗂' }
+  ];
+
+  function contentOf(gid, tid, lid) {
+    var g = S.content[gid] || {};
+    var t = g[tid] || {};
+    var c = t[lid] || {};
+    return { words: c.words || [], grammar: c.grammar || [], sit: c.sit || [], bank: c.bank || [], files: c.files || [] };
+  }
+  function ensureContent(gid, tid, lid) {
+    if (!S.content[gid]) S.content[gid] = {};
+    if (!S.content[gid][tid]) S.content[gid][tid] = {};
+    if (!S.content[gid][tid][lid]) S.content[gid][tid][lid] = { words: [], grammar: [], sit: [], bank: [], files: [] };
+    var n = S.content[gid][tid][lid];
+    ['words', 'grammar', 'sit', 'bank', 'files'].forEach(function (k) { if (!n[k]) n[k] = []; });
+    return n;
+  }
+  function approved(arr) { return (arr || []).filter(function (x) { return x.status === 'approved'; }); }
+  function pendingCount(c) {
+    var n = 0;
+    ['words', 'grammar', 'sit', 'bank', 'files'].forEach(function (k) {
+      (c[k] || []).forEach(function (x) { if (x.status !== 'approved') n++; });
+    });
+    return n;
+  }
+
+  function lessonWordPool(gid, tid, lid) {
+    var res = window.findLesson(gid, lid, S.lessons);
+    var base = res ? window.wordsOf(res.lesson) : [];
+    var extra = approved(contentOf(gid, tid, lid).words).map(function (w) {
+      return { art: w.art || '', noun: w.noun || w.de, de: w.de || w.noun, ar: w.ar || '', why: w.why || '', image: w.image || '' };
+    });
+    var seen = {}, out = [];
+    base.concat(extra).forEach(function (w) {
+      var k = String(w.noun || w.de || '').toLowerCase();
+      if (!k || seen[k]) return;
+      seen[k] = 1; out.push(w);
+    });
+    return out;
+  }
+
+  function lessonItems(gid, tid, lid, fmtId) {
+    var fmt = fmtById(fmtId);
+    var c = contentOf(gid, tid, lid);
+    var words = lessonWordPool(gid, tid, lid);
+    var gram = approved(c.grammar);
+    var sit = approved(c.sit);
+    var out = [];
+    if (fmt.family === 'reveal' || fmt.family === 'pair' || fmt.family === 'sort') {
+      return shuffle(words).slice(0, Math.min(10, words.length));
+    }
+    if (fmt.id === 'hoeren') {
+      var pool = sit.length ? sit : sitPool();
+      shuffle(pool).forEach(function (x) { if (out.length < 10) out.push(mcqFromSit(x)); });
+      return out;
+    }
+    if (fmt.id === 'spell') {
+      shuffle(words).forEach(function (v) { if (out.length < 10) out.push(spellFromVocab(v)); });
+      return out;
+    }
+    var mix = shuffle(
+      words.map(function (v) { return { t: 'v', v: v }; })
+        .concat(gram.map(function (x) { return { t: 'g', v: x }; }))
+        .concat(sit.map(function (x) { return { t: 's', v: x }; }))
+    );
+    mix.forEach(function (p) {
+      if (out.length >= 10) return;
+      if (p.t === 'v') out.push(mcqFromVocab(p.v, 'pic'));
+      else if (p.t === 'g') out.push(mcqFromGram(p.v));
+      else out.push(mcqFromSit(p.v));
+    });
+    return out;
+  }
+
+  function gameFromLesson(gid, lid, fmtId, keep) {
+    var res = window.findLesson(gid, lid, S.lessons);
+    if (!res) return null;
+    var items = lessonItems(gid, res.term.id, lid, fmtId);
+    if (!items.length) { toast('الدرس لسه مفيهوش محتوى معتمد'); return null; }
+    var g = {
+      id: uid(), name: res.lesson.title + ' · ' + fmtById(fmtId).name,
+      set: 'words', format: fmtId, count: items.length, timer: 20, teams: true,
+      items: items, createdAt: Date.now(), grade: gid, lesson: lid
+    };
+    if (keep !== false) { S.games.unshift(g); persistGames(); }
+    return g;
+  }
+
+  function startLessonGame(gid, lid, fmtId) {
+    var g = gameFromLesson(gid, lid, fmtId);
+    if (!g) return;
+    S.game = g;
+    location.hash = '#/play/live';
+  }
+
   function viewLesson(gid, lid) {
     var res = window.findLesson(gid, lid, S.lessons);
     var g = window.findGrade(gid);
     if (!res || !g) { location.hash = '#/g/' + gid; return; }
-    var l = res.lesson;
-    var words = window.wordsOf(l);
+    var l = res.lesson, tid = res.term.id;
+    var c = contentOf(gid, tid, lid);
+    var words = lessonWordPool(gid, tid, lid);
     var mine = S.games.filter(function (x) { return x.lesson === lid && x.grade === gid; });
+    var pend = pendingCount(c);
     var h = '<div class="crumbs"><button class="back" data-go="#/g/' + gid + '">‹ ' + g.name + '</button><span>' + res.term.name + '</span></div>';
     h += '<h1>' + esc(l.title) + '</h1><div class="sub">' + (l.goal ? esc(l.goal) : '') + '</div>';
+    h += '<div class="doorstrip">' + DOORS.map(function (d) {
+      var n = approved(c[d.id]).length;
+      return '<div class="doorchip"><b>' + n + '</b><span>' + d.name.split(' · ')[0] + '</span></div>';
+    }).join('') + '</div>';
+    h += '<div style="height:10px"></div><button class="btn burg" id="editLesson">تحرير الدرس · ٤ أبواب' + (pend ? ' · ' + pend + ' مستني مراجعة' : '') + '</button>';
     if (l.ideas && l.ideas.length) {
       h += '<div class="sect"><div class="sect-head"><h2>أفكار الدرس</h2></div><div class="card pad ideas">' +
         l.ideas.map(function (t) { return '<div class="idea">' + esc(t) + '</div>'; }).join('') + '</div></div>';
@@ -1171,6 +1282,8 @@ var App = (function () {
         words.map(function (v) {
           return '<div class="wcard"><div class="wart">' + artHtml(v) + '</div><b>' + v.de + '</b><i>' + esc(v.ar) + '</i></div>';
         }).join('') + '</div></div>';
+    } else {
+      h += '<div class="card pad"><div class="empty"><div>الدرس لسه مستني محتوى معتمد.<br>افتح «تحرير الدرس» وارفع أو ضيف، وبعد الاعتماد يظهر هنا.</div></div></div>';
     }
     h += '<div class="sect"><div class="sect-head"><h2>العب الدرس ده</h2><span class="chip">' + window.FORMATS.length + ' شكل</span></div>' +
       '<div class="fgrid">' + window.FORMATS.map(function (f) {
@@ -1212,6 +1325,146 @@ var App = (function () {
     if (sl) sl.onclick = function () {
       var gm = gameFromLesson(gid, lid, 'quiz', false);
       if (gm) shareSheet(gm);
+    };
+    var el2 = $('#editLesson');
+    if (el2) el2.onclick = function () { location.hash = '#/g/' + gid + '/l/' + lid + '/edit'; };
+  }
+
+  /* ---------------- محرر الدرس: الأبواب الأربعة ---------------- */
+  function itemTitle(door, it) {
+    if (door === 'words') return ((it.de || it.noun || '') + (it.ar ? ' — ' + it.ar : '')) || it.name || 'ملف';
+    if (door === 'grammar' || door === 'bank') return it.q || it.name || '';
+    return it.say || it.name || '';
+  }
+  function itemSub(door, it) {
+    if (door === 'words') return it.why || '';
+    if (door === 'grammar' || door === 'bank') return (it.opts || []).join(' / ');
+    return (it.q || '') + ' · ' + (it.opts || []).join(' / ');
+  }
+
+  function viewLessonEdit(gid, lid) {
+    var res = window.findLesson(gid, lid, S.lessons);
+    var g = window.findGrade(gid);
+    if (!res || !g) { location.hash = '#/g/' + gid; return; }
+    var l = res.lesson, tid = res.term.id;
+    var c = contentOf(gid, tid, lid);
+    var h = '<div class="crumbs"><button class="back" data-go="#/g/' + gid + '/l/' + lid + '">‹ ' + esc(l.title) + '</button><span>تحرير المحتوى</span></div>';
+    h += '<h1>محتوى الدرس</h1><div class="sub">كل باب فيه «ارفع ملف» و«أضف يدوي». مفيش حاجة بتظهر للطالب غير بعد الاعتماد.</div>';
+    h += '<div class="doors">' + DOORS.map(function (d) {
+      var items = c[d.id] || [];
+      var pend = items.filter(function (x) { return x.status !== 'approved'; }).length;
+      return '<div class="door"><div class="door-head"><b>' + d.name + '</b>' +
+        '<span class="chip' + (pend ? ' gold' : '') + '">' + (pend ? pend + ' مستني مراجعة' : items.length + ' معتمد') + '</span></div>' +
+        (items.length ? '<div class="door-list">' + items.map(function (it) {
+          var on = it.status === 'approved';
+          return '<div class="ditem"><div class="dt"><b>' + esc(itemTitle(d.id, it)) + '</b><i>' + esc(itemSub(d.id, it)) + '</i>' +
+            (it.name && it.data ? '<div class="dthumb">' + (it.mime && it.mime.indexOf('image') === 0 ? '<img src="' + it.data + '" alt="">' : '📄 ' + esc(it.name)) + '</div>' : '') +
+            '</div><button class="st ' + (on ? 'ok' : '') + '" data-approve="' + d.id + '|' + it.id + '">' + (on ? 'معتمد' : 'اعتمد') + '</button>' +
+            '<button class="del" data-remove="' + d.id + '|' + it.id + '">✕</button></div>';
+        }).join('') + '</div>' : '<div class="door-empty">لسه مفيش محتوى في الباب ده.</div>') +
+        '<div class="door-acts"><button class="btn ghost" data-upload="' + d.id + '">ارفع ملف</button>' +
+        '<button class="btn ghost" data-manual="' + d.id + '">أضف يدوي</button></div></div>';
+    }).join('') + '</div>';
+    mount(h, 'stages');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-upload]'), function (b) {
+      b.onclick = function () { uploadSheet(gid, tid, lid, b.getAttribute('data-upload')); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-manual]'), function (b) {
+      b.onclick = function () { manualSheet(gid, tid, lid, b.getAttribute('data-manual')); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-approve]'), function (b) {
+      b.onclick = function () {
+        var pr = b.getAttribute('data-approve').split('|');
+        var node = ensureContent(gid, tid, lid);
+        node[pr[0]].forEach(function (x) { if (x.id === pr[1]) x.status = x.status === 'approved' ? 'draft' : 'approved'; });
+        persistContent(); viewLessonEdit(gid, lid);
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-remove]'), function (b) {
+      b.onclick = function () {
+        var pr = b.getAttribute('data-remove').split('|');
+        var node = ensureContent(gid, tid, lid);
+        node[pr[0]] = node[pr[0]].filter(function (x) { return x.id !== pr[1]; });
+        persistContent(); viewLessonEdit(gid, lid);
+      };
+    });
+  }
+
+  function uploadSheet(gid, tid, lid, door) {
+    var sh = el('div', 'sheet show');
+    sh.innerHTML = '<div class="inner">' +
+      '<h2>ارفع ملف</h2><div class="sub">صورة أو PDF — الملف يتحفظ في الدرس وحالته «مستني مراجعة» لحد ما تعتمده.</div>' +
+      '<div class="field"><label>الملف</label><input type="file" id="upFile" accept="image/*,application/pdf"></div>' +
+      '<div style="height:12px"></div><button class="btn burg" id="upGo">ارفع</button>' +
+      '<div style="height:8px"></div><button class="btn ghost" id="upClose">إلغاء</button></div>';
+    document.body.appendChild(sh);
+    $('#upClose', sh).onclick = function () { sh.remove(); };
+    $('#upGo', sh).onclick = function () {
+      var fi = $('#upFile', sh);
+      var f = fi.files && fi.files[0];
+      if (!f) { toast('اختار ملف'); return; }
+      if (f.size > 1500000) { toast('الملف كبير — خليه أقل من ١.٥ ميجا'); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var node = ensureContent(gid, tid, lid);
+        var rec = { id: 'u' + Date.now().toString(36), name: f.name, mime: f.type, data: String(rd.result), status: 'draft', door: door };
+        node[door].push(rec);
+        node.files.push(rec);
+        persistContent(); sh.remove(); toast('الملف اتحفظ — مستني مراجعة'); viewLessonEdit(gid, lid);
+      };
+      rd.readAsDataURL(f);
+    };
+  }
+
+  function manualSheet(gid, tid, lid, door) {
+    var sh = el('div', 'sheet show');
+    var body = '';
+    if (door === 'words') {
+      body = '<div class="row2"><div class="field"><label>الكلمة</label><input id="m1" placeholder="Buch"></div>' +
+        '<div class="field"><label>الأداة</label><select id="m2"><option>der</option><option>die</option><option selected>das</option></select></div></div>' +
+        '<div class="field"><label>المعنى بالعربي</label><input id="m3" placeholder="كتاب"></div>' +
+        '<div class="field"><label>شرح (اختياري)</label><input id="m4" placeholder="Buch محايدة"></div>';
+    } else if (door === 'sit') {
+      body = '<div class="field"><label>النص المسموع (ألماني)</label><input id="m1" placeholder="Guten Tag! Wie heißt du?"></div>' +
+        '<div class="field"><label>السؤال</label><input id="m2" placeholder="إيه الرد المناسب؟"></div>' +
+        '<div class="field"><label>الاختيارات (بفاصلة)</label><input id="m3" placeholder="Ich heiße Ali., Danke schön."></div>' +
+        '<div class="field"><label>رقم الاختيار الصح</label><input id="m4" type="number" value="1" min="1" max="3"></div>';
+    } else {
+      body = '<div class="field"><label>السؤال</label><input id="m1" placeholder="Ich ___ aus Ägypten."></div>' +
+        '<div class="field"><label>الاختيارات (بفاصلة)</label><input id="m2" placeholder="komme, kommst, kommt"></div>' +
+        '<div class="field"><label>رقم الاختيار الصح</label><input id="m3" type="number" value="1" min="1" max="3"></div>' +
+        '<div class="field"><label>شرح (اختياري)</label><input id="m4" placeholder="مع ich بنقول komme"></div>';
+    }
+    sh.innerHTML = '<div class="inner"><h2>أضف يدوي</h2><div class="sub">بيتضاف كـ«مستني مراجعة» لحد ما تعتمده.</div>' + body +
+      '<div style="height:12px"></div><button class="btn burg" id="mGo">احفظ</button>' +
+      '<div style="height:8px"></div><button class="btn ghost" id="mClose">إلغاء</button></div>';
+    document.body.appendChild(sh);
+    $('#mClose', sh).onclick = function () { sh.remove(); };
+    $('#mGo', sh).onclick = function () {
+      var v1 = ($('#m1', sh) || {}).value || '', v2 = ($('#m2', sh) || {}).value || '';
+      var v3 = ($('#m3', sh) || {}).value || '', v4 = ($('#m4', sh) || {}).value || '';
+      var node = ensureContent(gid, tid, lid);
+      var id = 'm' + Date.now().toString(36);
+      if (door === 'words') {
+        if (!v1.trim()) { toast('اكتب الكلمة'); return; }
+        node.words.push({ id: id, de: v2 + ' ' + v1.trim(), art: v2, noun: v1.trim(), ar: v3.trim(), why: v4.trim(), status: 'draft' });
+      } else if (door === 'sit') {
+        var o3 = v3.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!v1.trim() || o3.length < 2) { toast('اكتب النص واختيارين على الأقل'); return; }
+        node.sit.push({ id: id, say: v1.trim(), q: v2.trim() || 'اسمع واختار', opts: o3, a: Math.max(0, (parseInt(v4, 10) || 1) - 1), why: '', status: 'draft' });
+      } else {
+        var o2 = v2.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!v1.trim() || o2.length < 2) { toast('اكتب السؤال واختيارين على الأقل'); return; }
+        node[door].push({ id: id, q: v1.trim(), opts: o2, a: Math.max(0, (parseInt(v3, 10) || 1) - 1), why: v4.trim(), status: 'draft', type: 'gram' });
+        if (door === 'bank') {
+          S.custom.push({ set: 'gram', q: v1.trim(), opts: o2, a: Math.max(0, (parseInt(v3, 10) || 1) - 1), why: v4.trim(), grade: gid, term: tid, lesson: lid });
+          persistCustom();
+        }
+      }
+      persistContent(); sh.remove(); toast('اتضاف — مستني مراجعة'); viewLessonEdit(gid, lid);
     };
   }
 
@@ -1263,7 +1516,10 @@ var App = (function () {
     if (h.indexOf('/home') === 0) return viewHome();
     if (h.indexOf('/g/') === 0) {
       var parts = h.split('/').filter(Boolean);
-      if (parts.length >= 4 && parts[2] === 'l') return viewLesson(parts[1], parts[3]);
+      if (parts.length >= 4 && parts[2] === 'l') {
+        if (parts[4] === 'edit') return viewLessonEdit(parts[1], parts[3]);
+        return viewLesson(parts[1], parts[3]);
+      }
       return viewGrade(parts[1]);
     }
     if (h.indexOf('/new') === 0) return viewNew();
