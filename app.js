@@ -1108,7 +1108,7 @@ var App = (function () {
       '<header class="lp-head">' +
         '<div class="lp-brand">' +
           '<img class="avatar" src="' + avatarSrc() + '" alt="هير محمود عليمي">' +
-          '<div><div class="brand-name">ألعاب أبو غالية</div><div class="brand-sub">هير محمود عليمي · Deutsch mit Spielen</div></div>' +
+          '<div><div class="brand-name">ألعاب أبو غالية</div><div class="brand-sub">هير محمود عليمي<span class="lp-sm-hide"> · Deutsch mit Spielen</span></div></div>' +
         '</div>' +
         '<span class="chip gold">منصة الألعاب</span>' +
       '</header>' +
