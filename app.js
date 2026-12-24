@@ -531,7 +531,7 @@ var App = (function () {
 
   function nav(active) {
     var items = [
-      { id: 'stages', label: 'المراحل', href: '#/', icon: '<path d="M6 22 24 7l18 15v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>' },
+      { id: 'stages', label: 'المراحل', href: '#/stages', icon: '<path d="M6 22 24 7l18 15v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>' },
       { id: 'home', label: 'المدرس', href: '#/home', icon: '<circle cx="24" cy="17" r="8" stroke="currentColor" stroke-width="3"/><path d="M9 42c3-9 8-13 15-13s12 4 15 13" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>' },
       { id: 'new', label: 'لعبة جديدة', href: '#/new', icon: '<path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>' },
       { id: 'games', label: 'ألعابي', href: '#/games', icon: '<rect x="7" y="11" width="14" height="26" rx="3" stroke="currentColor" stroke-width="3"/><rect x="27" y="11" width="14" height="26" rx="3" stroke="currentColor" stroke-width="3"/>' },
@@ -1088,6 +1088,74 @@ var App = (function () {
     return h + '</div>';
   }
 
+
+  /* ---------------- الصفحة الرئيسية (لاندنج) ---------------- */
+  var ICO = {
+    play: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="15" width="38" height="21" rx="10" stroke="currentColor" stroke-width="3"/><path d="M15 25.5h7M18.5 22v7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="31" cy="23" r="2" fill="currentColor"/><circle cx="35.5" cy="27.5" r="2" fill="currentColor"/></svg>',
+    board: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="25" rx="4" stroke="#2A2320" stroke-width="3"/><path d="M13 17h22M13 24h14" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/><path d="M17 40h14M24 33v7" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/></svg>',
+    grid: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="4" stroke="#2A2320" stroke-width="3"/><rect x="27" y="6" width="15" height="15" rx="4" stroke="#2A2320" stroke-width="3"/><rect x="6" y="27" width="15" height="15" rx="4" stroke="#2A2320" stroke-width="3"/><rect x="27" y="27" width="15" height="15" rx="4" stroke="#2A2320" stroke-width="3"/></svg>',
+    screen: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="22" rx="4" stroke="#2A2320" stroke-width="3"/><path d="M17 39h14M24 32v7" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/><path d="M15 25 21 19l5 4 7-7" stroke="#8F252C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bank: '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 18 24 8l16 10" stroke="#2A2320" stroke-width="3" stroke-linejoin="round"/><path d="M11 18v18M20 18v18M28 18v18M37 18v18" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/><path d="M7 40h34" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/></svg>'
+  };
+
+  function viewLanding() {
+    var feats = [
+      { ico: ICO.grid, t: '١٢ شكل لعب', d: 'عجلة، صناديق، بطاقات، توصيل، فرز، كويز، طيران، متاهة، بالونات، إملاء، ومواقف صوت — كلهم جاهزين.' },
+      { ico: ICO.screen, t: 'وضع الحصة', d: 'كبّر الشاشة للبروجكتور بضغطة، واللعبة تكبر مع الطلبة في الفصل.' },
+      { ico: ICO.bank, t: 'محتوى جاهز أو محتواك', d: 'دروس وبنك أسئلة لكل مرحلة، أو استورد ملف JSON وتلعب بيه في ثانية.' }
+    ];
+    var h = '<div class="lp">' +
+      '<header class="lp-head">' +
+        '<div class="lp-brand">' +
+          '<img class="avatar" src="' + avatarSrc() + '" alt="هير محمود عليمي">' +
+          '<div><div class="brand-name">ألعاب أبو غالية</div><div class="brand-sub">هير محمود عليمي · Deutsch mit Spielen</div></div>' +
+        '</div>' +
+        '<span class="chip gold">منصة الألعاب</span>' +
+      '</header>' +
+      '<section class="lp-hero">' +
+        '<div class="lp-media">' +
+          '<picture>' +
+            '<source media="(max-width:899px)" srcset="assets/hero-mobile.webp">' +
+            '<img class="lp-heroimg" src="assets/hero-1600.webp" alt="هير محمود عليمي قاعد قدام بوابة براندنبورج ماسك دراع بلايستيشن وفشار" width="1600" height="900">' +
+          '</picture>' +
+        '</div>' +
+        '<div class="lp-hero-text">' +
+          '<span class="lp-kicker">الألماني باللعب · من غير تسجيل</span>' +
+          '<h1 class="lp-title">ألعاب أبو غالية — <span>الألماني مع هير محمود عليمي</span></h1>' +
+          '<p class="lp-sub">اثناشر شكل لعب على طريقة Wordwall — عجلة، صناديق، بطاقات، توصيل، فرز، مسابقة كويز، طيران، متاهة، بالونات، إملاء، ومواقف صوت. اختار مرحلتك، وافتح لعبة في ثانية.</p>' +
+          '<div class="lp-cta">' +
+            '<button class="btn" data-go="#/stages">' + ICO.play + ' ابدأ اللعب</button>' +
+            '<button class="btn burg" data-go="#/home">' + ICO.board + ' لوحة المدرس</button>' +
+          '</div>' +
+          '<div class="lp-chips">' +
+            '<span class="chip">١٢ شكل لعب</span>' +
+            '<span class="chip">وضع الحصة للبروجكتور</span>' +
+            '<span class="chip">أسئلة وبنك جاهز</span>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="lp-feats">' + feats.map(function (f) {
+        return '<div class="card pad lp-feat"><div class="lp-ico">' + f.ico + '</div><b>' + f.t + '</b><p>' + f.d + '</p></div>';
+      }).join('') + '</section>' +
+      '<section class="lp-band">' +
+        '<div class="lp-band-txt">' +
+          '<h2>هير مستني يلعب معاك</h2>' +
+          '<p>افتح قايمة المراحل واختار صفك وابدأ الحصة، أو ادخل لوحة المدرس واعمل لعبة من محتواك في دقيقة.</p>' +
+          '<div class="lp-cta">' +
+            '<button class="btn" data-go="#/stages">' + ICO.play + ' ابدأ اللعب</button>' +
+            '<button class="btn ghost" data-go="#/home">لوحة المدرس</button>' +
+          '</div>' +
+        '</div>' +
+        '<img class="lp-char" src="assets/character.webp" alt="هير محمود عليمي" width="620" height="847">' +
+      '</section>' +
+      '<div class="foot">ألعاب أبو غالية · مع هير محمود عليمي · أبو غالية</div>' +
+      '</div>';
+    $('#app').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+  }
+
   function viewEntry() {
     demoReset();
     var h = '';
@@ -1117,14 +1185,14 @@ var App = (function () {
 
   function viewGrade(gid) {
     var g = window.findGrade(gid);
-    if (!g) { location.hash = '#/'; return; }
+    if (!g) { location.hash = '#/stages'; return; }
     var st = window.stageOfGrade(gid);
     var terms = window.gradeTerms(gid, S.lessons);
     var active = S.term;
     var term = null;
     for (var i = 0; i < terms.length; i++) if (terms[i].id === active) term = terms[i];
     if (!term) term = terms[0];
-    var h = '<div class="crumbs"><button class="back" data-go="#/">‹ كل المراحل</button><span>' + st.name + '</span></div>';
+    var h = '<div class="crumbs"><button class="back" data-go="#/stages">‹ كل المراحل</button><span>' + st.name + '</span></div>';
     h += '<h1>' + g.name + '</h1><div class="sub">دروس الصف ده وألعابه بس · ' + st.name + '</div>';
     h += '<div class="terms">' + terms.map(function (t) {
       return '<button class="term' + (t.id === term.id ? ' on' : '') + '" data-term="' + t.id + '">' + t.name + '<i>' + t.lessons.length + ' درس</i></button>';
@@ -1512,7 +1580,8 @@ var App = (function () {
     if (!force && h === S.route) return;
     S.route = h;
     window.scrollTo(0, 0);
-    if (h === '/' || h === '') return viewEntry();
+    if (h === '/' || h === '') return viewLanding();
+    if (h.indexOf('/stages') === 0) return viewEntry();
     if (h.indexOf('/home') === 0) return viewHome();
     if (h.indexOf('/g/') === 0) {
       var parts = h.split('/').filter(Boolean);
@@ -1571,14 +1640,14 @@ var App = (function () {
       var d = JSON.parse(b64dec(code));
       g = { id: 'shared', name: d.n || 'لعبة', format: d.f, set: d.s || 'words', items: d.i || [], count: d.c || (d.i || []).length, timer: d.t || 0, teams: false };
     } catch (e) { toast('اللينك مش مظبوط'); }
-    if (!g || !g.items.length) { location.hash = '#/'; return; }
+    if (!g || !g.items.length) { location.hash = '#/stages'; return; }
     S.game = g;
     var app = $('#app');
     app.innerHTML = '<div class="wrap"><div class="stage" id="stage"></div></div>';
     Games.start($('#stage'), g, {
       sound: Sound, speak: speak, toast: toast, classMode: function () { return S.classMode; },
       teams: function () { return S.teams; }, addTeam: function (t, n) { S.teams[t] = Math.max(0, (S.teams[t] || 0) + n); persistTeams(); },
-      exit: function () { location.hash = '#/'; }, again: function () { viewJoin(code); }, fmt: fmtById(g.format)
+      exit: function () { location.hash = '#/stages'; }, again: function () { viewJoin(code); }, fmt: fmtById(g.format)
     });
   }
 
@@ -1593,7 +1662,7 @@ var App = (function () {
     Games.start($('#stage'), S.game, {
       sound: Sound, speak: speak, toast: toast, classMode: function () { return S.classMode; },
       teams: function () { return S.teams; }, addTeam: function (t, n) { S.teams[t] = Math.max(0, (S.teams[t] || 0) + n); persistTeams(); },
-      exit: function () { location.hash = '#/'; }, again: function () { viewDemo(fid); }, fmt: f
+      exit: function () { location.hash = '#/stages'; }, again: function () { viewDemo(fid); }, fmt: f
     });
   }
 

@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F3E6">
-<title>ألعاب أبو غالية — منصة الألعاب</title>
+<title>ألعاب أبو غالية — الألماني مع هير محمود عليمي</title>
 <meta name="description" content="ألعاب الألماني مع هير محمود عليمي — ١٢ شكل لعب للحصة، عجلة وصناديق وبطاقات وتوصيل وفرز ومسابقات كويز ومواقف صوتية.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ألعاب أبو غالية">
+<meta property="og:title" content="ألعاب أبو غالية — الألماني مع هير محمود عليمي">
+<meta property="og:description" content="١٢ شكل لعب للألماني مع هير محمود عليمي — عجلة وصناديق وبطاقات وتوصيل وفرز وكويز ومواقف صوت. اختار مرحلتك وابدأ اللعب.">
+<meta property="og:url" content="https://herrelemy.github.io/aboghalia-games/">
+<meta property="og:image" content="https://herrelemy.github.io/aboghalia-games/assets/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%238F252C'/%3E%3Cpath d='M10 40V18l14-8 14 8v22' stroke='%23F5F3E6' stroke-width='3.4' fill='none'/%3E%3Ccircle cx='24' cy='27' r='4' fill='%23E8C46F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -481,6 +490,61 @@ input[type=file]{width:100%; font-family:'Cairo'; font-size:12px}
 body.class-mode .doors{grid-template-columns:1fr 1fr}
 body.class-mode .door-head b{font-size:19px}
 body.class-mode .ditem .dt b{font-size:16px}
+
+
+/* ---------------- الصفحة الرئيسية (لاندنج) ---------------- */
+.lp{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:16px 16px 34px}
+.lp-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
+.lp-brand{display:flex; align-items:center; gap:10px; min-width:0}
+.lp-brand .avatar{width:50px; height:50px}
+.lp-brand .brand-name{font-size:20px}
+.lp-hero{display:grid; gap:20px; align-items:center}
+.lp-media{position:relative}
+.lp-heroimg{display:block; width:100%; height:auto; border:4px solid var(--ink); border-radius:26px; box-shadow:0 8px 0 var(--ink); background:var(--card)}
+.lp-kicker{
+  display:inline-flex; align-items:center; gap:7px; background:var(--gold); border:3px solid var(--ink);
+  border-radius:999px; box-shadow:0 3px 0 var(--ink); padding:4px 13px; font-size:12px; font-weight:800; color:var(--ink);
+}
+.lp-title{font-family:'Baloo 2','Baloo',sans-serif; font-weight:800; font-size:clamp(27px,4.6vw,44px); line-height:1.18; color:var(--burg); margin:12px 0 10px; text-align:right}
+.lp-title span{color:var(--ink)}
+.lp-sub{margin:0 0 18px; font-size:clamp(14px,1.5vw,16.5px); line-height:1.9; color:#4A4038; font-weight:700}
+.lp-cta{display:flex; flex-direction:column; gap:10px}
+.lp-cta .btn{width:100%; font-size:20px}
+.lp-cta .btn svg{width:24px; height:24px; flex:none}
+.lp-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.lp-feats{display:grid; gap:12px; margin-top:32px}
+.lp-feat b{display:block; font-family:'Baloo 2','Baloo',sans-serif; font-size:17px; color:var(--burg); margin-bottom:6px}
+.lp-feat p{margin:0; font-size:13px; line-height:1.85; opacity:.78; font-weight:700}
+.lp-ico{width:46px; height:46px; border-radius:14px; background:var(--gold); border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; margin-bottom:10px}
+.lp-ico svg{width:26px; height:26px}
+.lp-band{
+  margin-top:32px; background:var(--burg); color:var(--cream); border:4px solid var(--ink); border-radius:26px;
+  box-shadow:0 8px 0 var(--ink); display:grid; gap:6px; padding:22px 18px 0; overflow:hidden; position:relative;
+}
+.lp-band::after{content:""; position:absolute; width:190px; height:190px; border-radius:50%; background:rgba(232,196,111,.13); top:-60px; left:-40px; pointer-events:none}
+.lp-band h2{font-family:'Baloo 2','Baloo',sans-serif; font-weight:800; font-size:clamp(22px,3.2vw,30px); color:var(--cream); margin:0 0 8px}
+.lp-band p{margin:0 0 16px; font-size:14px; line-height:1.85; opacity:.88; font-weight:700}
+.lp-band .btn{width:100%}
+.lp-band .btn.ghost{border-color:var(--cream); color:var(--cream)}
+.lp-band .lp-cta{padding-bottom:22px; position:relative; z-index:1}
+.lp-char{display:block; width:min(270px,58vw); margin:0 auto -6px; position:relative; z-index:1; filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.lp .foot{margin-top:24px}
+@media (min-width:560px){
+  .lp-cta{flex-direction:row}
+  .lp-cta .btn{width:auto; min-width:190px}
+  .lp-band .btn{width:auto}
+}
+@media (min-width:760px){
+  .lp-feats{grid-template-columns:repeat(3,1fr)}
+  .lp-band{grid-template-columns:1.25fr .75fr; padding:30px 32px 0; align-items:end; gap:18px}
+  .lp-band .lp-cta{padding-bottom:30px}
+  .lp-char{width:min(300px,100%)}
+}
+@media (min-width:900px){
+  .lp{padding:22px 26px 44px}
+  .lp-hero{grid-template-columns:1.02fr 1fr; gap:36px}
+  .lp-title{margin-top:14px}
+}
 
 </style>
 </head>
