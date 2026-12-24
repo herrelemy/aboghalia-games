@@ -387,12 +387,75 @@ body.class-mode .feedback{font-size:18px}
   body.class-mode .wrap{max-width:470px}
 }
 
+/* ---------------- المنهج: مراحل / صفوف / دروس ---------------- */
+.hero-entry .kicker{margin-bottom:4px}
+.demo-card{margin-top:14px; border-width:4px}
+.demo-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.demo-pic{width:112px; height:112px; margin:2px auto 6px}
+.demo-pic svg{width:100%; height:100%}
+.demo-q{text-align:center; font-weight:800; font-size:15px; margin-bottom:10px}
+.demo-opts{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.demo-opt{
+  border:3px solid var(--ink); border-radius:14px; background:var(--cream); box-shadow:0 4px 0 var(--ink);
+  padding:12px 6px; font-family:'Cairo'; font-weight:800; font-size:14px; cursor:pointer; direction:ltr;
+}
+.demo-opt.ok{background:#DDF3E8; border-color:var(--grnd)}
+.demo-opt.no{background:#FBE4E4; border-color:var(--burg)}
+.demo-done{text-align:center; padding:10px 0 14px}
+.demo-done b{display:block; font-family:'Baloo 2','Baloo',sans-serif; font-size:30px; color:var(--burg)}
+.demo-done span{font-size:13px; opacity:.75}
+.stagecard{border:var(--line) solid var(--ink); border-radius:18px; background:var(--card); box-shadow:0 5px 0 var(--ink); padding:12px; margin-bottom:12px}
+.stage-top{display:flex; align-items:baseline; gap:8px; margin-bottom:10px}
+.stage-top b{font-family:'Baloo 2','Baloo',sans-serif; font-size:19px; color:var(--burg)}
+.stage-top i{font-style:normal; font-size:11.5px; opacity:.6}
+.gchips{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.gchip{
+  border:3px solid var(--ink); border-radius:12px; background:var(--cream); box-shadow:0 3px 0 var(--ink);
+  padding:10px 4px; font-family:'Cairo'; font-weight:800; font-size:13.5px; cursor:pointer;
+}
+.gchip:active{transform:translateY(2px); box-shadow:0 1px 0 var(--ink)}
+.teacher-card b{font-family:'Baloo 2','Baloo',sans-serif; font-size:16px; color:var(--burg)}
+.crumbs{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+.crumbs .back{border:0; background:none; font-family:'Cairo'; font-weight:800; font-size:13px; color:var(--burg); cursor:pointer; padding:0}
+.crumbs span{font-size:11.5px; opacity:.55}
+.terms{display:flex; gap:8px; margin:12px 0 14px}
+.term{
+  flex:1; border:3px solid var(--ink); border-radius:14px; background:var(--card); box-shadow:0 4px 0 var(--ink);
+  padding:9px 6px; font-family:'Cairo'; font-weight:800; font-size:13.5px; cursor:pointer; line-height:1.3;
+}
+.term i{display:block; font-style:normal; font-size:10.5px; opacity:.6; font-weight:700}
+.term.on{background:var(--gold); }
+.lesson-row .ico{background:var(--burg)}
+.ideas .idea{position:relative; padding-right:20px; margin-bottom:9px; font-size:13.5px; line-height:1.7}
+.ideas .idea::before{content:""; position:absolute; right:2px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--gold); border:2px solid var(--ink)}
+.ideas .idea:last-child{margin-bottom:0}
+.wgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+.wcard{border:3px solid var(--ink); border-radius:14px; background:var(--card); box-shadow:0 3px 0 var(--ink); padding:6px 4px; text-align:center}
+.wart{width:100%; aspect-ratio:1; }
+.wart svg{width:100%; height:100%}
+.wcard b{display:block; font-size:12px; direction:ltr; margin-top:2px}
+.wcard i{font-style:normal; font-size:11px; opacity:.6}
+.pickgrid{display:flex; flex-wrap:wrap; gap:7px}
+.pick{
+  border:2.5px solid var(--ink); border-radius:999px; background:var(--cream); padding:7px 12px;
+  font-family:'Cairo'; font-weight:800; font-size:12.5px; cursor:pointer; direction:ltr;
+}
+.pick.on{background:var(--gold)}
+body.class-mode .demo-pic{width:180px;height:180px}
+body.class-mode .demo-q{font-size:22px}
+body.class-mode .demo-opt{font-size:20px; padding:18px 10px}
+body.class-mode .gchip{font-size:17px; padding:14px 6px}
+body.class-mode .term{font-size:17px}
+body.class-mode .wgrid{grid-template-columns:repeat(4,1fr)}
+body.class-mode .ideas .idea{font-size:17px}
+.item .go{white-space:nowrap}
+.item .t i{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.45}
+.lesson-row .go.arrow{font-size:24px; line-height:1; color:var(--burg); flex:0 0 auto; padding-left:4px}
+
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="data.js"></script>
-<script src="app.js?v=5"></script>
-<script src="games.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
