@@ -1434,16 +1434,20 @@ var Games = (function () {
 
   function animateTargets(arena) {
     var ts = Array.prototype.slice.call(arena.querySelectorAll('.target'));
-    var dir = 1;
+    var t0 = Date.now();
     var id = setInterval(function () {
       if (!document.body.contains(arena)) { clearInterval(id); return; }
-      var left = parseFloat(ts[0].style.left) || 6;
-      if (left > 60) dir = -1;
-      if (left < 6) dir = 1;
+      var el = Date.now() - t0;
       ts.forEach(function (t, k) {
-        var base = parseFloat(t.style.left) || 6;
-        t.style.left = (base + dir * 0.6) + '%';
-        t.style.top = (parseFloat(t.style.top) + (k % 2 ? 0.25 : -0.25)) + '%';
+        if (t.dataset.base == null) {
+          t.dataset.base = parseFloat(t.style.left) || 6;
+          t.dataset.basetop = parseFloat(t.style.top) || 20;
+        }
+        var bx = parseFloat(t.dataset.base), by = parseFloat(t.dataset.basetop);
+        var x = Math.min(66, Math.max(4, bx + Math.sin(el / 900 + k * 1.4) * 6));
+        var y = Math.min(58, Math.max(16, by + Math.cos(el / 1100 + k) * 4));
+        t.style.left = x + '%';
+        t.style.top = y + '%';
       });
     }, 60);
   }
