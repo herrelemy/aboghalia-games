@@ -291,12 +291,18 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
 .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .icard{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--ink);text-decoration:none;font-weight:800;font-size:12px;line-height:1.3;min-height:98px}
 .icard:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
-.icard .big-ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.icard .big-ico svg{width:26px;height:26px}
+.icard .big-ico{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.icard .big-ico svg{width:40px;height:40px}
 .icard small{display:block;font-weight:700;opacity:.6;font-size:10px;margin-top:-4px}
 .icard.empty{opacity:.5}
 @media (min-width:560px){.igrid{grid-template-columns:repeat(4,1fr)}}
 .pic-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:Baloo,sans-serif;font-weight:800;font-size:40px;color:#8F252C}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pillrow .pill{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:800;font-size:12px;color:var(--ink);text-decoration:none;box-shadow:0 3px 0 var(--ink)}
+.card.row .ico{min-width:44px;height:44px;border-radius:14px}
+.card.row .ico svg{width:34px;height:34px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800}
+.nav a.on{color:#8F252C}
 </style>
 </head>
 <body>
@@ -409,13 +415,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
     <div class="foot">مع هير محمود عليمي · أبو غالية</div>
   </main>
 
-  <nav class="nav">
-    <a href="#/games" class="on"><svg viewBox="0 0 48 48" fill="none"><path d="M8 42V18l16-8 16 8v24" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><rect x="13" y="24" width="5" height="18" fill="currentColor"/><rect x="21.5" y="24" width="5" height="18" fill="currentColor"/><rect x="30" y="24" width="5" height="18" fill="currentColor"/></svg>الرئيسية</a>
-    <a href="#/grades"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3.6"/><path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="6" fill="#E8C46F" stroke="currentColor" stroke-width="3"/></svg>المنهج</a>
-    <a href="#/words"><svg viewBox="0 0 48 48" fill="none"><path d="M6 8h14a6 6 0 0 1 6 6v26a6 6 0 0 0-6-6H6z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M42 8H28a6 6 0 0 0-6 6v26a6 6 0 0 1 6-6h14z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>الكلمات</a>
-    <a href="#/team"><svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="16" r="7" stroke="currentColor" stroke-width="3.4"/><circle cx="34" cy="20" r="5.5" stroke="currentColor" stroke-width="3.4"/><path d="M4 41c1.6-8 7-11.5 14-11.5S30.4 33 32 41" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 30c5 .6 9 3.6 10.4 9" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>التيم</a>
-    <a href="#/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="9" stroke="currentColor" stroke-width="3.6"/><path d="M6 43c2-9 9-13 18-13s16 4 18 13" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>حسابي</a>
-  </nav>
+  <nav class="nav"></nav>
 </div>
 
 <div class="view" id="view-grades">
@@ -447,6 +447,10 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
     <div class="sect">
       <div class="sect-head"><h3>أبواب الدرس</h3></div>
       <div class="list" id="lDoors"></div>
+    </div>
+    <div class="sect">
+      <div class="sect-head"><h3>أشكال اللعب</h3></div>
+      <div class="pillrow" id="lGames"></div>
     </div>
     <a class="btn burg" id="lPlay" href="#/play" style="margin-top:16px">العب الدرس ›</a>
     <div class="foot">مع هير محمود عليمي · أبو غالية</div>
@@ -512,13 +516,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
     <div id="wstage" class="stage"></div>
     <div class="foot">الكلمة بتظهر بأداتها (der / die / das) عشان تتحفظ صح</div>
   </main>
-  <nav class="nav">
-    <a href="#/games"><svg viewBox="0 0 48 48" fill="none"><path d="M8 42V18l16-8 16 8v24" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><rect x="13" y="24" width="5" height="18" fill="currentColor"/><rect x="21.5" y="24" width="5" height="18" fill="currentColor"/><rect x="30" y="24" width="5" height="18" fill="currentColor"/></svg>الرئيسية</a>
-    <a href="#/grades"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3.6"/><path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="6" fill="#E8C46F" stroke="currentColor" stroke-width="3"/></svg>المنهج</a>
-    <a href="#/words" class="on"><svg viewBox="0 0 48 48" fill="none"><path d="M6 8h14a6 6 0 0 1 6 6v26a6 6 0 0 0-6-6H6z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M42 8H28a6 6 0 0 0-6 6v26a6 6 0 0 1 6-6h14z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>الكلمات</a>
-    <a href="#/team"><svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="16" r="7" stroke="currentColor" stroke-width="3.4"/><circle cx="34" cy="20" r="5.5" stroke="currentColor" stroke-width="3.4"/><path d="M4 41c1.6-8 7-11.5 14-11.5S30.4 33 32 41" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 30c5 .6 9 3.6 10.4 9" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>التيم</a>
-    <a href="#/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="9" stroke="currentColor" stroke-width="3.6"/><path d="M6 43c2-9 9-13 18-13s16 4 18 13" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>حسابي</a>
-  </nav>
+  <nav class="nav"></nav>
 </div>
 
 <div class="view" id="view-team">
@@ -549,13 +547,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
 
     <div class="foot">كل نقطة بتلعبها بتروح للتيم كمان</div>
   </main>
-  <nav class="nav">
-    <a href="#/games"><svg viewBox="0 0 48 48" fill="none"><path d="M8 42V18l16-8 16 8v24" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><rect x="13" y="24" width="5" height="18" fill="currentColor"/><rect x="21.5" y="24" width="5" height="18" fill="currentColor"/><rect x="30" y="24" width="5" height="18" fill="currentColor"/></svg>الرئيسية</a>
-    <a href="#/grades"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3.6"/><path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="6" fill="#E8C46F" stroke="currentColor" stroke-width="3"/></svg>المنهج</a>
-    <a href="#/words"><svg viewBox="0 0 48 48" fill="none"><path d="M6 8h14a6 6 0 0 1 6 6v26a6 6 0 0 0-6-6H6z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M42 8H28a6 6 0 0 0-6 6v26a6 6 0 0 1 6-6h14z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>الكلمات</a>
-    <a href="#/team" class="on"><svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="16" r="7" stroke="currentColor" stroke-width="3.4"/><circle cx="34" cy="20" r="5.5" stroke="currentColor" stroke-width="3.4"/><path d="M4 41c1.6-8 7-11.5 14-11.5S30.4 33 32 41" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 30c5 .6 9 3.6 10.4 9" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>التيم</a>
-    <a href="#/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="9" stroke="currentColor" stroke-width="3.6"/><path d="M6 43c2-9 9-13 18-13s16 4 18 13" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>حسابي</a>
-  </nav>
+  <nav class="nav"></nav>
 </div>
 
 <script>
@@ -831,6 +823,8 @@ function buildRound(lessonId, only) {
   else if (only === 'match') qs = qs.filter(function (q) { return q.type === 'match'; });
   else if (only === 'build') qs = qs.filter(function (q) { return q.type === 'build'; });
   else if (only === 'fill') qs = qs.filter(function (q) { return q.type === 'fill'; });
+  else if (only === 'de2ar') qs = qs.filter(function (q) { return q.type === 'de2ar'; });
+  else if (only === 'mcq') qs = qs.filter(function (q) { return q.type === 'mcq'; });
   return qs;
 }
 
@@ -901,7 +895,7 @@ var ICO_LESSON = '<svg viewBox="0 0 48 48" fill="none"><path d="M8 42V18l16-8 16
 
 function lessonIcon(l) {
   var n = countLesson(l);
-  return iconCard('#/lesson?l=' + l.id, n ? '#8F252C' : '#B08A2E', ICO_LESSON, esc(l.title), n ? Herr.ar(n) + ' سؤال' : 'لسه فاضي', n ? '' : 'empty');
+  return iconCard('#/lesson?l=' + l.id, n ? '#F6E3E4' : '#F2EEE4', BIG.lesson, esc(l.title), n ? Herr.ar(n) + ' سؤال' : 'لسه فاضي', n ? '' : 'empty');
 }
 
 function syncHub() {
@@ -920,12 +914,12 @@ function syncHub() {
 
   if ($('hubIcons')) {
     $('hubIcons').innerHTML =
-      iconCard('#/words', '#B08A2E', ICO_BOOK, 'الكلمات', 'صورة ومعنى') +
-      iconCard('#/grades', '#8F252C', ICO_STAIRS, 'المنهج', 'صفوف ودروس') +
-      iconCard('#/team', '#2FA37A', ICO_TEAM, 'تيمك', 'نقط التيم') +
-      iconCard('#/team', '#B08A2E', ICO_PODIUM, 'الترتيب', 'فصلك') +
-      iconCard('#/', '#8F252C', ICO_USER, 'حسابي', 'اسمك') +
-      iconCard('#/play', '#2FA37A', ICO_PLAY, 'لعبة النهاردة', 'ابدأ بسرعة');
+      iconCard('#/words', '#F7E9D2', BIG.words, 'الكلمات', 'صورة ومعنى') +
+      iconCard('#/grades', '#F6E3E4', BIG.path, 'المنهج', 'صفوف ودروس') +
+      iconCard('#/team', '#E4F2EC', BIG.team, 'تيمك', 'نقط التيم') +
+      iconCard('#/team', '#F7E9D2', BIG.podium, 'الترتيب', 'فصلك') +
+      iconCard('#/', '#F6E3E4', BIG.user, 'حسابي', 'اسمك') +
+      iconCard('#/play', '#E4F2EC', BIG.play, 'لعبة النهاردة', 'ابدأ بسرعة');
   }
 
   $('termPills').innerHTML = g.terms.map(function (x) {
@@ -936,7 +930,7 @@ function syncHub() {
   });
 
   $('hubLessons').innerHTML = t.lessons.length ? t.lessons.map(lessonIcon).join('')
-    : '<div class="icard empty"><div class="big-ico" style="background:#B08A2E">' + ICO_LESSON + '</div><b>مفيش دروس</b><small>هير بيضيفها</small></div>';
+    : '<div class="icard empty"><div class="big-ico" style="background:#F2EEE4">' + BIG.lesson + '</div><b>مفيش دروس</b><small>هير بيضيفها</small></div>';
 
   var first = firstLesson(g, t);
   if (first) {
@@ -1125,7 +1119,7 @@ function renderAdmin() {
 
   var t = admTerm();
   $('admLessons').innerHTML = t.lessons.length ? t.lessons.map(function (l) {
-    return '<div class="card row"><div class="ico" style="background:#8F252C">' + ICO_LESSON + '</div>' +
+    return '<div class="card row"><div class="ico" style="background:#F6E3E4">' + BIG.lesson + '</div>' +
       '<div class="t"><b>' + esc(l.title) + '</b><i>' + Herr.ar(countLesson(l)) + ' سؤال</i></div>' +
       '<div class="go" style="display:flex;gap:10px"><a href="javascript:void(0)" data-edit="' + l.id + '">تعديل</a>' +
       '<a href="javascript:void(0)" data-del="' + l.id + '" style="color:#B08A2E">حذف</a></div></div>';
@@ -1240,6 +1234,53 @@ function admImport() {
   msg.className = 'hint';
   renderAdmin();
 }
+
+/* ---------------- أيقونات ملونة بعمق ---------------- */
+var GLYPH = {
+  home: '<path d="M24 8 42 22v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V22Z"/>',
+  path: '<path d="M9 39h10V29h10V19h10V9"/><circle cx="39" cy="9" r="4"/>',
+  words: '<path d="M6 11h13a5 5 0 0 1 5 5v23a5 5 0 0 0-5-5H6z"/><path d="M42 11H29a5 5 0 0 0-5 5v23a5 5 0 0 1 5-5h13z"/>',
+  team: '<circle cx="18" cy="17" r="7"/><circle cx="34" cy="21" r="5"/><path d="M5 41c1.6-7.6 6.8-11 13-11s11.4 3.4 13 11"/><path d="M33 31c5.6 1 8.6 4.4 9.6 10"/>',
+  user: '<circle cx="24" cy="16" r="8.5"/><path d="M7 42c2-9 8.6-13 17-13s15 4 17 13"/>'
+};
+function navIcon(id, active) {
+  var g = GLYPH[id];
+  if (active) {
+    return '<svg viewBox="0 0 48 48" width="26" height="26" fill="none">' +
+      '<rect x="2" y="2" width="44" height="44" rx="14" fill="#8F252C"/>' +
+      '<rect x="2" y="2" width="44" height="44" rx="14" fill="none" stroke="#6E1B21" stroke-width="2"/>' +
+      '<g fill="#FFF6E2" stroke="#FFF6E2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">' + g + '</g></svg>';
+  }
+  return '<svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="#9A8B7C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' + g + '</svg>';
+}
+function renderNavs() {
+  var navs = document.querySelectorAll('nav.nav');
+  var actives = ['games', 'words', 'team'];
+  var items = [['games', 'home', 'الرئيسية', '#/games'], ['grades', 'path', 'المنهج', '#/grades'], ['words', 'words', 'الكلمات', '#/words'], ['team', 'team', 'التيم', '#/team'], ['me', 'user', 'حسابي', '#/']];
+  for (var i = 0; i < navs.length && i < actives.length; i++) {
+    var act = actives[i];
+    navs[i].innerHTML = items.map(function (it) {
+      return '<a href="' + it[3] + '"' + (it[0] === act ? ' class="on"' : '') + '>' + navIcon(it[1], it[0] === act) + it[2] + '</a>';
+    }).join('');
+  }
+}
+
+/* أيقونات كبيرة ملونة */
+var BIG = {
+  words: '<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="17" height="28" rx="3" fill="#FFF6E2" stroke="#2A2320" stroke-width="2.6"/><rect x="25" y="10" width="17" height="28" rx="3" fill="#FFF6E2" stroke="#2A2320" stroke-width="2.6"/><path d="M24 12v26" stroke="#B08A2E" stroke-width="3"/><path d="M10 18h9M10 24h9M29 18h9M29 24h9" stroke="#8F252C" stroke-width="2.4" stroke-linecap="round"/><path d="M33 10v11l3-2 3 2V10Z" fill="#E8C46F" stroke="#2A2320" stroke-width="2"/></svg>',
+  path: '<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="34" width="12" height="10" rx="2.5" fill="#8F252C"/><rect x="17" y="24" width="12" height="20" rx="2.5" fill="#B08A2E"/><rect x="30" y="14" width="12" height="30" rx="2.5" fill="#E8C46F"/><path d="M33 9l3-4 3 4-3 3Z" fill="#2FA37A"/></svg>',
+  team: '<svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="17" r="8" fill="#8F252C"/><circle cx="33" cy="20" r="6" fill="#B08A2E"/><path d="M3 41c1.8-8.4 7.6-12 14-12s12.2 3.6 14 12Z" fill="#8F252C"/><path d="M30 31c6 1 9.6 4.6 11 10h-8" fill="#B08A2E"/><circle cx="38" cy="9" r="4.5" fill="#E8C46F" stroke="#2A2320" stroke-width="1.8"/></svg>',
+  podium: '<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="26" width="12" height="18" rx="3" fill="#B08A2E"/><rect x="18" y="18" width="12" height="26" rx="3" fill="#E8C46F"/><rect x="32" y="30" width="12" height="14" rx="3" fill="#8F252C"/><path d="M18 12l3 4 4-6 3 4 4-6" stroke="#2FA37A" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+  user: '<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="9" fill="#B08A2E"/><path d="M6 42c2-9 8.6-13 18-13s16 4 18 13Z" fill="#8F252C"/><circle cx="24" cy="16" r="9" fill="none" stroke="#E8C46F" stroke-width="2.4"/></svg>',
+  play: '<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" fill="#2FA37A"/><circle cx="24" cy="24" r="19" fill="none" stroke="#1F7A58" stroke-width="2"/><path d="M19 15 35 24 19 33Z" fill="#FFF6E2" stroke="#2A2320" stroke-width="2"/><path d="M39 6l1.6 4L45 11.6 40.6 13 39 17l-1.6-4L33 11.6 37.4 10Z" fill="#E8C46F"/></svg>',
+  lesson: '<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" fill="#8F252C"/><path d="M16 32V20l8-5 8 5v12" fill="#FFF6E2"/><rect x="21" y="25" width="6" height="7" fill="#B08A2E"/><circle cx="34" cy="13" r="4" fill="#E8C46F" stroke="#2A2320" stroke-width="1.6"/></svg>'
+};
+var ICO_DOOR2 = {
+  words: '<svg viewBox="0 0 48 48" fill="none"><rect x="5" y="9" width="38" height="30" rx="5" fill="#FFF6E2" stroke="#2A2320" stroke-width="2.6"/><circle cx="16" cy="19" r="4" fill="#E8C46F" stroke="#2A2320" stroke-width="1.8"/><path d="M7 34l10-9 7 6 5-4 12 7Z" fill="#2FA37A" stroke="#2A2320" stroke-width="2" stroke-linejoin="round"/></svg>',
+  grammar: '<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="26" width="40" height="11" rx="3" fill="#E8C46F" stroke="#2A2320" stroke-width="2.6"/><path d="M11 26v-6M19 26v-4M27 26v-7M35 26v-5" stroke="#2A2320" stroke-width="2.6" stroke-linecap="round"/><path d="M30 8l7 7-14 14-8 1 1-8Z" fill="#8F252C" stroke="#2A2320" stroke-width="2" stroke-linejoin="round"/></svg>',
+  sit: '<svg viewBox="0 0 48 48" fill="none"><path d="M10 30V23a14 14 0 0 1 28 0v7" stroke="#2A2320" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="5" y="25" width="10" height="16" rx="5" fill="#8F252C" stroke="#2A2320" stroke-width="2.2"/><rect x="33" y="25" width="10" height="16" rx="5" fill="#8F252C" stroke="#2A2320" stroke-width="2.2"/><path d="M40 15c3 2 4 4 4 7" stroke="#2FA37A" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  bank: '<svg viewBox="0 0 48 48" fill="none"><path d="M10 5h18l10 10v28a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="#FFF6E2" stroke="#2A2320" stroke-width="2.6"/><path d="M28 5v10h10" fill="#E8C46F" stroke="#2A2320" stroke-width="2.4"/><path d="M18 23a5 5 0 1 1 7 4.6V30" stroke="#8F252C" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="25" cy="35" r="2" fill="#8F252C"/></svg>'
+};
 
 function renderQ() {
   var q = S.qs[S.i];
@@ -1595,7 +1636,7 @@ function renderGrades() {
   $('gradeList').innerHTML = stage.grades.map(function (g) {
     var n = readyLessons(g);
     return '<div class="card row' + (g.id === G_GRADE ? ' sel' : '') + '" data-grade="' + g.id + '">' +
-      '<div class="ico" style="background:' + (n ? '#8F252C' : '#B08A2E') + '">' + ICO_STAIRS + '</div>' +
+      '<div class="ico" style="background:' + (n ? '#F7E9D2' : '#F2EEE4') + '">' + BIG.path + '</div>' +
       '<div class="t"><b>' + g.name + '</b><i>' + (n ? Herr.ar(n) + ' درس جاهز · ' + Herr.ar(questionsInGrade(g)) + ' سؤال' : 'لسه فاضي') + '</i></div>' +
       '<div class="go">افتح ›</div></div>';
   }).join('');
@@ -1613,7 +1654,7 @@ function renderGrades() {
     el.onclick = function () { G_TERM = el.getAttribute('data-term'); renderGrades(); };
   });
   $('lessonList').innerHTML = t.lessons.length ? t.lessons.map(lessonIcon).join('')
-    : '<div class="icard empty"><div class="big-ico" style="background:#B08A2E">' + ICO_LESSON + '</div><b>مفيش دروس</b><small>الترم ده لسه فاضي</small></div>';
+    : '<div class="icard empty"><div class="big-ico" style="background:#F2EEE4">' + BIG.lesson + '</div><b>مفيش دروس</b><small>الترم ده لسه فاضي</small></div>';
 }
 
 function renderLesson(id) {
@@ -1624,13 +1665,21 @@ function renderLesson(id) {
   $('lGoal').textContent = w.lesson.goal || '';
   $('lDoors').innerHTML = lessonDoors(w.lesson).map(function (d) {
     return '<div class="card row" style="opacity:' + (d.n ? 1 : 0.55) + '">' +
-      '<div class="ico" style="background:' + (d.n ? '#8F252C' : '#B08A2E') + '">' + ICO_DOOR[d.ico] + '</div>' +
+      '<div class="ico" style="background:' + (d.n ? '#F7E9D2' : '#F2EEE4') + '">' + ICO_DOOR2[d.ico] + '</div>' +
       '<div class="t"><b>' + d.name + '</b><i>' + d.hint + '</i></div>' +
       '<div class="go">' + (d.n ? Herr.ar(d.n) : 'فاضي') + '</div></div>';
   }).join('');
   var n = countLesson(w.lesson);
+  var qs = buildQuestions(w.lesson);
+  var games = [['pic', 'صورة واختار'], ['article', 'der / die / das'], ['de2ar', 'الكلمة ومعناها'], ['match', 'وصّل'], ['build', 'ركّب الجملة'], ['fill', 'اكتب الكلمة'], ['mcq', 'قواعد']];
+  var counts = {};
+  qs.forEach(function (q) { counts[q.type] = (counts[q.type] || 0) + 1; });
+  var avail = games.filter(function (g) { return counts[g[0]]; });
+  $('lGames').innerHTML = avail.length ? avail.map(function (g) {
+    return '<a class="pill" href="#/play?lesson=' + w.lesson.id + '&only=' + g[0] + '">' + g[1] + ' (' + Herr.ar(counts[g[0]]) + ')</a>';
+  }).join('') : '<span style="font-size:12px;opacity:.6;font-weight:700">مفيش أشكال لعب لحد ما الدرس يبقى فيه محتوى.</span>';
   $('lPlay').setAttribute('href', n ? '#/play?lesson=' + w.lesson.id : '#/grades');
-  $('lPlay').textContent = n ? 'العب الدرس · ' + Herr.ar(n) + ' سؤال ›' : 'الدرس لسه فاضي — ارجع للمنهج';
+  $('lPlay').textContent = n ? 'العب الدرس (' + Herr.ar(n) + ' أسئلة) ›' : 'الدرس لسه فاضي — ارجع للمنهج';
 }
 
 document.getElementById('admAddLesson').onclick = function () {
@@ -1641,6 +1690,7 @@ document.getElementById('admAddLesson').onclick = function () {
 document.getElementById('admImport').onclick = admImport;
 document.getElementById('admCloseEdit').onclick = function () { ADM.lessonId = null; renderAdmin(); };
 
+renderNavs();
 route();
 
 </script>
