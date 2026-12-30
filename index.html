@@ -317,6 +317,30 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
 .nav a.on img{filter:none;opacity:1}
 .icard{gap:4px;min-height:124px;padding:12px 6px}
 .icard b{font-size:12.5px;line-height:1.25}
+
+/* ---- نتيجة اللعبة ولوحة الشرف (هوية الأيقونات 3D) ---- */
+.res-ring{--pct:0; position:relative; width:158px; height:158px; margin:2px auto 0; border-radius:50%;
+  border:4px solid var(--ink); box-shadow:0 6px 0 var(--ink);
+  background:conic-gradient(var(--gold) calc(var(--pct) * 1%), #EFE7D2 0)}
+.res-ring i{position:absolute; inset:12px; background:var(--card); border:4px solid var(--ink); border-radius:50%}
+.res-ring b{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:'Baloo',sans-serif; font-weight:800; font-size:32px; color:var(--burg); line-height:1}
+.res-ring b small{font-family:'Cairo',sans-serif; font-weight:700; font-size:11px; color:var(--ink); opacity:.55; margin-top:3px}
+.res-stars{display:flex; justify-content:center; gap:8px; margin:14px 0 0}
+.res-stars span{font-size:30px; line-height:1; color:#D9CFB4}
+.res-stars span.on{color:var(--gold)}
+.res-h{font-family:'Baloo',sans-serif; font-weight:800; font-size:22px; text-align:center; margin:8px 0 0; color:var(--ink)}
+.res-sub{text-align:center; font-size:12.5px; opacity:.7; margin-top:4px}
+.res-total{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; padding:10px 12px}
+.res-total .iimg{width:34px; height:34px; flex:none}
+.res-total b{font-family:'Baloo',sans-serif; font-weight:800; font-size:20px; color:var(--burg)}
+.res-total span{font-size:12px; opacity:.7}
+.board-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.board-head .iimg{width:40px; height:40px; flex:none}
+.board-head b{font-family:'Baloo',sans-serif; font-weight:800; font-size:16px}
+.board-head small{display:block; font-size:11.5px; opacity:.6; font-weight:600}
+.board-empty{margin-top:8px; font-size:12px; opacity:.6; text-align:center; padding:8px}
+.rank .iimg{width:26px; height:26px; flex:none}
 </style>
 </head>
 <body>
@@ -331,7 +355,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
       </div>
     </div>
 
-    <h1>الألماني مش حفظ<br>الألماني لعب</h1>
+    <h1 dir="ltr" style="letter-spacing:.5px">Deutsch - Spiele</h1>
     <div class="hero"><img src="hero.webp" alt="هير محمود عليمي — الشخصية"></div>
     <p class="lead">ألعاب على بنك أسئلة هير — نقط وستريك وترتيب فصلك.</p>
 
@@ -977,19 +1001,25 @@ function syncHub() {
     $('todayBtn').setAttribute('href', '#/grades');
   }
 
-  $('hubBoard').innerHTML = '<div class="card rank me"><div class="n">١</div><div class="nm">' + esc(u.name || 'انت') + ' (انت)</div><div class="pt">' + Herr.ar(pts) + '</div></div>';
+  $('hubBoard').innerHTML = boardHtml(u, pts, 'ترتيب فصلك', 'بيتقفل كل سبت · بيتحسب من نقطك');
 
   if ($('teamChipName')) $('teamChipName').textContent = 'تيمك';
   if ($('teamChipPts')) $('teamChipPts').textContent = Herr.ar(Herr.teamPts()) + ' نقطة';
 }
 
+
+function boardHtml(u, pts, title, sub) {
+  return '<div class="board-head"><i class="iimg i-podium"></i><div><b>' + title + '</b><small>' + sub + '</small></div></div>' +
+    '<div class="card rank me"><div class="n">١</div><div class="nm">' + esc(u.name || 'انت') + ' (انت)</div><div class="pt">' + Herr.ar(pts) + '</div></div>' +
+    '<div class="board-empty">لسه محدش تاني لعب في فصلك النهاردة.</div>';
+}
 function syncTeam() {
   var u = Herr.getUser() || {};
   $('teamName').textContent = 'تيمك';
   $('teamScore').textContent = Herr.ar(Herr.teamPts());
   $('teamRank').textContent = '—';
-  $('teamMembers').innerHTML = '<div class="card rank me"><div class="n">١</div><div class="nm">' + esc(u.name || 'انت') + ' (انت)</div><div class="pt">' + Herr.ar(Herr.points()) + '</div></div>';
-  $('teamBoard').innerHTML = '<div class="card rank me"><div class="n">١</div><div class="nm">تيمك</div><div class="pt">' + Herr.ar(Herr.teamPts()) + '</div></div>';
+  $('teamMembers').innerHTML = boardHtml(u, Herr.points(), 'لاعبين تيمك', 'كل واحد بيجمع لتيمه');
+  $('teamBoard').innerHTML = '<div class="card rank me"><div class="n">١</div><i class="iimg i-team"></i><div class="nm">تيمك</div><div class="pt">' + Herr.ar(Herr.teamPts()) + '</div></div>';
 }
 
 
@@ -1724,20 +1754,25 @@ function finishPlay(dead) {
   var msg = dead ? 'خلصت القلوب. جرب تاني وهتعدي.' :
     pct >= 80 ? 'ممتاز يا بطل! جاهز لدرس أصعب.' :
       pct >= 50 ? 'كده تمام، كمّل ولعب تاني.' : 'محتاج مراجعة صغيرة، بس مفيش مشكلة — العب تاني.';
+  var stars = pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0;
+  var starHtml = '';
+  for (var si = 0; si < 3; si++) starHtml += '<span class="' + (si < stars ? 'on' : '') + '">★</span>';
   $('stage').innerHTML =
     '<div class="qcard end">' +
-    '<div class="end-ico">' + (dead ? ICO.dead : ICO.win) + '</div>' +
-    '<div class="big" dir="ltr">+' + Herr.ar(S.xp) + ' XP</div>' +
-    '<p>' + msg + '</p>' +
+    '<div class="res-ring" style="--pct:' + pct + '"><i></i><b>' + Herr.ar(pct) + '%<small>دقة</small></b></div>' +
+    '<div class="res-stars">' + starHtml + '</div>' +
+    '<h2 class="res-h">' + msg + '</h2>' +
+    '<div class="res-sub">جاوبت ' + Herr.ar(S.right) + ' من ' + Herr.ar(S.answered) + ' صح</div>' +
     '<div class="score-row">' +
     '<div class="card flat score-box"><b>' + Herr.ar(S.right) + '</b><span>صح</span></div>' +
     '<div class="card flat score-box"><b>' + Herr.ar(S.wrong) + '</b><span>غلط</span></div>' +
-    '<div class="card flat score-box"><b>' + Herr.ar(pct) + '%</b><span>دقة</span></div>' +
+    '<div class="card flat score-box"><b>' + Herr.ar(S.answered) + '</b><span>أسئلة</span></div>' +
     '</div>' +
+    '<div class="card flat res-total"><i class="iimg i-podium"></i><b>+' + Herr.ar(S.xp) + ' نقطة</b><span>مجموعك ' + Herr.ar(total) + '</span></div>' +
     '<div class="teamline">النقط اتحسبت لك ولتيمك.<br>ضفت ' + Herr.ar(S.xp) + ' نقطة، ومجموع تيمك بقى ' + Herr.ar(teamTotal) + ' نقطة.</div>' +
-    '<a class="btn burg" style="margin-top:14px" href="#/play?lesson=' + encodeURIComponent(S.lesson) + '">العب تاني</a>' +
-    '<a class="btn ghost" style="margin-top:10px" href="#/team">شوف تيمك ›</a>' +
-    '<a class="btn ghost" style="margin-top:10px;border-color:#B08A2E;color:#B08A2E" href="#/games">ارجع للألعاب</a>' +
+    '<a class="btn" style="margin-top:14px" href="#/play?lesson=' + encodeURIComponent(S.lesson) + '"><i class="iimg i-play" style="width:26px;height:26px"></i>العب تاني</a>' +
+    '<a class="btn ghost" style="margin-top:10px" href="#/team">لوحة الشرف ›</a>' +
+    '<a class="btn ghost" style="margin-top:10px" href="#/games">ألعاب تانية ›</a>' +
     '</div>';
   $('pFill').style.width = '100%';
   window.scrollTo(0, 0);
@@ -1805,11 +1840,12 @@ function finishWords() {
   $('wFill').style.width = '100%';
   $('wstage').innerHTML =
     '<div class="qcard end">' +
-    '<div class="end-ico">' + ART.Buch + '</div>' +
-    '<div class="big" dir="ltr">+' + Herr.ar(W.xp) + ' XP</div>' +
-    '<p>خلصت ' + Herr.ar(W.list.length) + ' كلمات. مجموعك بقى ' + Herr.ar(total) + ' نقطة، واتحسبوا لتيمك كمان.</p>' +
-    '<a class="btn burg" style="margin-top:14px" href="#/words">كلمات تانية</a>' +
-    '<a class="btn ghost" style="margin-top:10px" href="#/games">ارجع للألعاب</a>' +
+    '<div class="card flat res-total" style="margin-top:0"><i class="iimg i-book"></i><b>+' + Herr.ar(W.xp) + ' نقطة</b><span>مجموعك ' + Herr.ar(total) + '</span></div>' +
+    '<h2 class="res-h">خلصت كلمات النهاردة</h2>' +
+    '<div class="res-sub">راجعت ' + Herr.ar(W.list.length) + ' كلمة</div>' +
+    '<div class="teamline">النقط اتحسبت لك ولتيمك كمان.</div>' +
+    '<a class="btn" style="margin-top:14px" href="#/words"><i class="iimg i-play" style="width:26px;height:26px"></i>كلمات تانية</a>' +
+    '<a class="btn ghost" style="margin-top:10px" href="#/games">ألعاب تانية ›</a>' +
     '</div>';
 }
 
