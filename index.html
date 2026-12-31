@@ -597,7 +597,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
   <main class="wrap">
     <div class="topbar">
       <div class="brand">
-        <i class="iimg i-logo avatar-logo"></i>
+        <i class="iimg i-hherr avatar-logo"></i>
         <div>
           <div class="brand-name">ألعاب أبو غالية</div>
         </div>
@@ -659,7 +659,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
   <main class="wrap" style="padding-bottom:96px">
     <div class="hub-head">
       <div style="display:flex;align-items:center;gap:10px">
-        <i class="iimg i-logo avatar-logo"></i>
+        <i class="iimg i-hherr avatar-logo"></i>
         <div class="hello">أهلاً يا <span id="uName">بطل</span><small id="uGrade">أولى إعدادي · الترم الأول</small></div>
       </div>
       <div class="stats">
@@ -3257,8 +3257,8 @@ document.getElementById('admCloseEdit').onclick = function () { ADM.lessonId = n
 
 /* ---------------- أيقونات 3D (من icons.css) ---------------- */
 function imgTag(k, cls) { return '<i class="iimg i-' + k + (cls ? ' ' + cls : '') + '"></i>'; }
-BIG = { words: imgTag('book'), path: imgTag('steps'), team: imgTag('team'), podium: imgTag('podium'), user: imgTag('me'), play: imgTag('play'), lesson: imgTag('book') };
-ICO_DOOR2 = { words: imgTag('picture'), grammar: imgTag('quiz'), sit: imgTag('headphones'), bank: imgTag('book') };
+BIG = { words: imgTag('hwords'), path: imgTag('steps'), team: imgTag('team'), podium: imgTag('podium'), user: imgTag('me'), play: imgTag('play'), lesson: imgTag('book') };
+ICO_DOOR2 = { words: imgTag('hwords'), grammar: imgTag('hgram'), sit: imgTag('hsit'), bank: imgTag('hemail') };
 ICO_LESSON = imgTag('book');
 navIcon = function (id, active) {
   var m = { home: 'home', path: 'steps', words: 'book', team: 'team', user: 'me' };
@@ -3288,7 +3288,7 @@ var GAMES = [
   { id: 'plural', name: 'المفرد والجمع', desc: 'das Buch ← die Bücher', bg: '#E4F2EC', svg: SVG_PLU },
   { id: 'hunt', name: 'قنّاص الكلمة', desc: 'اضرب الكلمة الصح قبل الوقت', bg: '#F6E3E4', svg: SVG_HUNT },
   { id: 'wheel', name: 'عجلة الحظ', desc: 'لفّ وجاوب على الكلمة', bg: '#E4F2EC', svg: SVG_WHL },
-  { id: 'dialog', name: 'حوار ملخبط', desc: 'رتّب جمل الحوار', bg: '#F7E9D2', svg: SVG_DLG, only: ['e2', 'e3'] },
+  { id: 'dialog', name: 'حوار ملخبط', desc: 'رتّب جمل الحوار', bg: '#F7E9D2', ico: 'hchat', only: ['e2', 'e3'] },
   { id: 'letter', name: 'حرف ناقص', desc: 'كمّل الحرف الناقص', ico: 'book', bg: '#F7E9D2' },
   { id: 'rocket', name: 'الطيارة', desc: 'كل إجابة صح تطيرك خطوة', ico: 'play', bg: '#F6E3E4' },
   { id: 'speed', name: 'der/die/das سريع', desc: 'اختار قبل ما الوقت يخلص', ico: 'quiz', bg: '#E4F2EC' },
