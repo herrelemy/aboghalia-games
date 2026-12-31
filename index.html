@@ -341,6 +341,53 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
 .board-head small{display:block; font-size:11.5px; opacity:.6; font-weight:600}
 .board-empty{margin-top:8px; font-size:12px; opacity:.6; text-align:center; padding:8px}
 .rank .iimg{width:26px; height:26px; flex:none}
+
+/* ===== polish layer ===== */
+:root{--sp1:8px;--sp2:12px;--sp3:16px;--sp4:22px;--sp5:30px;--tap:54px}
+.sect{margin-top:var(--sp4)}
+.lead{font-size:15px;line-height:1.75;opacity:.88}
+.btn{min-height:var(--tap)}
+.btn.sm{min-height:46px;padding:10px 14px}
+.btn.ghost{min-height:48px}
+.state{padding:var(--sp3);text-align:center;font-size:13px;opacity:.72;line-height:1.8}
+/* خلفية متحركة خفيفة */
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+#bgfx i{position:absolute;opacity:.11;animation:floaty var(--d,26s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+#bgfx i:nth-child(1){width:92px;height:92px;top:4%;inset-inline-start:-16px}
+#bgfx i:nth-child(2){width:74px;height:74px;top:26%;inset-inline-end:-12px;--d:30s;--dl:2s}
+#bgfx i:nth-child(3){width:104px;height:104px;top:52%;inset-inline-start:-26px;--d:34s;--dl:1s}
+#bgfx i:nth-child(4){width:64px;height:64px;top:70%;inset-inline-end:6px;--d:24s;--dl:3s}
+#bgfx i:nth-child(5){width:84px;height:84px;bottom:6%;inset-inline-start:12px;--d:32s;--dl:.6s}
+#bgfx i:nth-child(6){width:58px;height:58px;top:12%;inset-inline-end:34%;--d:28s;--dl:4s}
+@keyframes floaty{0%{transform:translate3d(0,0,0) rotate(-5deg)}100%{transform:translate3d(0,-22px,0) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#bgfx i{animation:none}}
+/* ستيكر المكافأة */
+.stk-slot{display:flex;justify-content:center;margin:2px 0 0}
+.stk-slot img{width:132px;height:132px;object-fit:contain;display:block;animation:stkPop .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stkPop{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
+.stk{position:fixed;left:50%;top:68px;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;z-index:70;
+  display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--ink);border-radius:999px;
+  padding:6px 14px 6px 6px;box-shadow:0 10px 26px rgba(42,35,32,.2);transition:opacity .24s ease,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.stk.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.stk img{width:40px;height:40px;object-fit:contain;display:block}
+.stk b{font-family:'Baloo',sans-serif;font-size:15px;color:var(--burg);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.stk,.stk-slot img{transition:none;animation:none}}
+/* خطوتين للتسجيل */
+.gstep{margin-top:var(--sp3)}
+.gtitle{font-family:'Baloo',sans-serif;font-size:17px;color:var(--burg);margin-bottom:10px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gbtn{min-height:52px;border:3px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--ink);font-family:'Baloo',sans-serif;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:8px 6px;line-height:1.2;transition:transform .08s ease,box-shadow .08s ease}
+.gbtn.on{background:var(--burg);color:var(--cream);border-color:var(--burgd)}
+.gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.stepback{background:none;border:0;color:var(--goldd);font-weight:800;font-size:13px;padding:10px;cursor:pointer;text-decoration:underline;width:100%}
+@media (max-width:360px){
+  .wrap{padding:14px 12px 34px}
+  .ggrid{gap:8px}
+  .gbtn{font-size:13.5px;min-height:48px}
+  .btn{font-size:20px;padding:12px 14px}
+  .btn.sm{font-size:16px}
+  .lead{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -366,27 +413,37 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
     </div>
 
     <form id="loginForm" style="margin-top:18px" novalidate>
-      <div class="field">
-        <label for="name">اسمك</label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود">
-      </div>
-      <div id="signupFields" style="display:none">
-        <div class="field">
-          <label for="grade">صفك</label>
-          <select id="grade" name="grade">
-            <option value="p1">أولى ابتدائي</option><option value="p2">تانية ابتدائي</option><option value="p3">تالتة ابتدائي</option>
-            <option value="p4">رابعة ابتدائي</option><option value="p5">خامسة ابتدائي</option><option value="p6">سادسة ابتدائي</option>
-            <option value="e1" selected>أولى إعدادي</option><option value="e2">تانية إعدادي</option><option value="e3">تالتة إعدادي</option>
-          </select>
+      <div id="stepGrade" class="gstep">
+        <div class="gtitle">١) اختار صفك</div>
+        <div class="ggrid" id="ggrid">
+        <button type="button" class="gbtn" data-g="p1">أولى ابتدائي</button>
+        <button type="button" class="gbtn" data-g="p2">تانية ابتدائي</button>
+        <button type="button" class="gbtn" data-g="p3">تالتة ابتدائي</button>
+        <button type="button" class="gbtn" data-g="p4">رابعة ابتدائي</button>
+        <button type="button" class="gbtn" data-g="p5">خامسة ابتدائي</button>
+        <button type="button" class="gbtn" data-g="p6">سادسة ابتدائي</button>
+        <button type="button" class="gbtn" data-g="e1">أولى إعدادي</button>
+        <button type="button" class="gbtn" data-g="e2">تانية إعدادي</button>
+        <button type="button" class="gbtn" data-g="e3">تالتة إعدادي</button>
         </div>
       </div>
-      <div class="field">
-        <label for="code">كود الفصل</label>
-        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="مثال: 4021">
+      <div id="stepData" class="gstep" style="display:none">
+        <div class="gtitle">٢) بياناتك</div>
+        <div class="field">
+          <label for="name">اسمك</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود">
+        </div>
+        <div class="field">
+          <label for="code">كود الفصل</label>
+          <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="مثال: 4021">
+        </div>
+        <div class="hint" id="hint"></div>
+        <button class="btn burg" id="primaryBtn" type="submit">يلا نلعب</button>
+        <button class="stepback" id="stepBack" type="button">غيّر صفك</button>
       </div>
-      <div class="hint" id="hint"></div>
-      <button class="btn burg" id="primaryBtn" type="submit">تسجيل الدخول</button>
-      <button class="btn ghost" id="signupBtn" type="button">لسه جديد؟ اعمل حساب</button>
+      <select id="grade" name="grade" style="display:none"><option value="p1">أولى ابتدائي</option><option value="p2">تانية ابتدائي</option><option value="p3">تالتة ابتدائي</option><option value="p4">رابعة ابتدائي</option><option value="p5">خامسة ابتدائي</option><option value="p6">سادسة ابتدائي</option><option value="e1" selected>أولى إعدادي</option><option value="e2">تانية إعدادي</option><option value="e3">تالتة إعدادي</option></select>
+      <div id="signupFields" style="display:none"></div>
+      <button id="signupBtn" type="button" style="display:none"></button>
       <div id="backRow" style="display:none;margin-top:12px">
         <a class="btn ghost" href="#/games" style="border-color:#B08A2E;color:#B08A2E">ادخل زي <span id="backName"></span> ›</a>
       </div>
@@ -572,6 +629,7 @@ h1{font-family:'Baloo',sans-serif; font-weight:800; font-size:34px; line-height:
 
 <div class="view" id="view-team">
   <main class="wrap" style="padding-bottom:110px">
+    <div class="sect-head" style="margin-top:0"><h3>التيم</h3><a href="#/games">‹ الرئيسية</a></div>
     <div class="team-hero">
       <div class="kicker">تيمك</div>
       <h2 id="teamName">تيمك</h2>
@@ -613,8 +671,86 @@ var Herr = (function () {
   function addTeam(n) { var p = teamPts() + n; try { localStorage.setItem('herr_team_pts', String(p)); } catch (e) {} return p; }
   function streak() { try { return parseInt(localStorage.getItem('herr_streak') || '1', 10) || 1; } catch (e) { return 1; } }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+
+/* خلفية متحركة */
+(function () {
+  try {
+    if (document.getElementById('bgfx')) return;
+    var box = document.createElement('div'); box.id = 'bgfx';
+    ['i-play', 'i-book', 'i-podium', 'i-star', 'i-team', 'i-steps'].forEach(function (c) {
+      var el = document.createElement('i'); el.className = 'iimg ' + c; box.appendChild(el);
+    });
+    document.body.appendChild(box);
+  } catch (e) {}
+})();
+/* خطوتين للتسجيل */
+(function () {
+  try {
+    var grid = document.getElementById('ggrid');
+    if (!grid) return;
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.gbtn') : null; if (!b) return;
+      var g = b.getAttribute('data-g');
+      Array.prototype.forEach.call(grid.querySelectorAll('.gbtn'), function (x) { x.classList.toggle('on', x === b); });
+      var sel = document.getElementById('grade'); if (sel) sel.value = g;
+      mode = 'signup';
+      document.getElementById('stepGrade').style.display = 'none';
+      document.getElementById('stepData').style.display = 'block';
+      var t = document.getElementById('primaryBtn'); if (t) t.textContent = 'يلا نلعب';
+      var n = document.getElementById('name'); if (n && !n.value) n.focus();
+    });
+    var back = document.getElementById('stepBack');
+    if (back) back.addEventListener('click', function () {
+      document.getElementById('stepGrade').style.display = 'block';
+      document.getElementById('stepData').style.display = 'none';
+    });
+  } catch (e) {}
+})();
+
   return { getUser: getUser, setUser: setUser, points: points, addPoints: addPoints, teamPts: teamPts, addTeam: addTeam, streak: streak, ar: ar };
 })();
+
+/* ===== ستيكرز المكافأة ===== */
+var STK_BASE = 'https://herrelemy.github.io/herr-stickers/';
+var STK = [
+  { img: STK_BASE + '13-perfekt.png', de: 'Perfekt!', t: 'hi' },
+  { img: STK_BASE + '11-ich-habs-geschafft.png', de: "Ich hab's geschafft!", t: 'hi' },
+  { img: STK_BASE + '20-der-hammer.png', de: 'Der Hammer!', t: 'hi' },
+  { img: STK_BASE + '08-sehr-gut.png', de: 'Sehr gut!', t: 'mid' },
+  { img: STK_BASE + '02-ja-genau.png', de: 'Ja, genau!', t: 'mid' },
+  { img: STK_BASE + '02-voll-gut.png', de: 'Voll gut!', t: 'mid' },
+  { img: STK_BASE + '06-laeuft-bei-dir.png', de: 'Läuft bei dir!', t: 'mid' },
+  { img: STK_BASE + '17-na-endlich.png', de: 'Na endlich!', t: 'first' }
+];
+var STK_ROUND = [], STK_LAST = '';
+function stkReset() { STK_ROUND = []; }
+function stkPick(tier) {
+  var pool = STK.filter(function (s) { return STK_ROUND.indexOf(s.de) < 0 && s.de !== STK_LAST && (!tier || s.t === tier); });
+  if (!pool.length) pool = STK.filter(function (s) { return STK_ROUND.indexOf(s.de) < 0 && s.de !== STK_LAST; });
+  if (!pool.length) { STK_ROUND = []; pool = STK.filter(function (s) { return s.de !== STK_LAST; }); }
+  if (!pool.length) pool = STK.slice();
+  var s = pool[Math.floor(Math.random() * pool.length)];
+  STK_ROUND.push(s.de); STK_LAST = s.de; return s;
+}
+function showSticker(tier) {
+  try {
+    var s = stkPick(tier); if (!s) return;
+    var slot = document.getElementById('stkSlot');
+    if (slot) {
+      slot.innerHTML = '<img src="' + s.img + '" alt="" aria-hidden="true">';
+      clearTimeout(slot._t);
+      slot._t = setTimeout(function () { slot.innerHTML = ''; }, 4600);
+      return;
+    }
+    var el = document.getElementById('stk');
+    if (!el) { el = document.createElement('div'); el.id = 'stk'; el.className = 'stk'; document.body.appendChild(el); }
+    el.innerHTML = '<img src="' + s.img + '" alt=""><b dir="ltr">' + s.de + '</b>';
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('on'); }, 3600);
+  } catch (e) {}
+}
+
 
 var $ = function (id) { return document.getElementById(id); };
 
@@ -900,6 +1036,7 @@ function startPlay(query) {
 
 function beginRound(l, qs, timed) {
   S = { qs: qs, i: 0, xp: 0, hearts: 3, right: 0, wrong: 0, answered: 0, lesson: l.title, lid: l.id, lock: false, timed: !!timed };
+  stkReset();
   if ($('timeChip')) $('timeChip').style.display = timed ? '' : 'none';
   renderQ();
 }
@@ -1716,6 +1853,7 @@ function answer(ok, correctText, why) {
     ? (why || '')
     : ('<div class="ans">الصح: <b dir="ltr">' + esc(correctText) + '</b></div>' + (why || ''));
   showSheet(ok, ok ? 'صح ✓' : 'غلط ✗', body, nextLabel(), nextQ);
+  if (ok && Math.random() < 0.45) setTimeout(function () { showSticker('mid'); }, 900);
 }
 
 function showSheet(ok, title, html, btn, fn) {
@@ -1747,6 +1885,7 @@ function hideSheet() {
 function finishPlay(dead) {
   stopTimer();
   hideSheet();
+  var firstToday = playsToday() === 0;
   var total = Herr.addPoints(S.xp);
   var teamTotal = Herr.addTeam(S.xp);
   addPlay();
@@ -1759,8 +1898,9 @@ function finishPlay(dead) {
   for (var si = 0; si < 3; si++) starHtml += '<span class="' + (si < stars ? 'on' : '') + '">★</span>';
   $('stage').innerHTML =
     '<div class="qcard end">' +
-    '<div class="res-ring" style="--pct:' + pct + '"><i></i><b>' + Herr.ar(pct) + '%<small>دقة</small></b></div>' +
+    '<div class="res-ring" style="--pct:' + pct + '"><i></i><b>' + Herr.ar(pct) + '<small>٪ دقة</small></b></div>' +
     '<div class="res-stars">' + starHtml + '</div>' +
+    '<div class="stk-slot" id="stkSlot"></div>' +
     '<h2 class="res-h">' + msg + '</h2>' +
     '<div class="res-sub">جاوبت ' + Herr.ar(S.right) + ' من ' + Herr.ar(S.answered) + ' صح</div>' +
     '<div class="score-row">' +
@@ -1776,6 +1916,7 @@ function finishPlay(dead) {
     '</div>';
   $('pFill').style.width = '100%';
   window.scrollTo(0, 0);
+  setTimeout(function () { showSticker(pct >= 80 ? 'hi' : (firstToday ? 'first' : 'mid')); }, 600);
 }
 
 /* ---------------- قسم الكلمات ---------------- */
@@ -1847,6 +1988,7 @@ function finishWords() {
     '<a class="btn" style="margin-top:14px" href="#/words"><i class="iimg i-play" style="width:26px;height:26px"></i>كلمات تانية</a>' +
     '<a class="btn ghost" style="margin-top:10px" href="#/games">ألعاب تانية ›</a>' +
     '</div>';
+  setTimeout(function () { showSticker('mid'); }, 600);
 }
 
 /* ---------------- التيم ---------------- */
