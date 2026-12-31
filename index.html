@@ -3266,7 +3266,6 @@ navIcon = function (id, active) {
 };
 
 renderNavs();
-route();
 
 
 /* ================= مكتبة الألعاب ================= */
@@ -3589,6 +3588,9 @@ function checkBuild() {
 }
 
 window.addEventListener('hashchange', function () { gmClearTimer(); });
+
+/* المسار في الآخر: بعد ما كل الألعاب والداتا اتعرفت، عشان اللينك المباشر يفتح صح */
+route();
 </script>
 </body>
 </html>
